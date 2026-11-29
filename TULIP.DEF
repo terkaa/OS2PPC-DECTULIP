@@ -1,0 +1,17 @@
+LIBRARY DD_DEC INITNONE TERMNONE
+EXETYPE PN
+EXPORTS
+    dec_probe_run
+    dec_scan
+    dec_probe_manual
+    dec_construct
+    dec_destruct
+    dec_initialize
+    dec_quiesce
+    dec_connect_client
+    dec_disconnect_client
+    dec_intr
+IMPORTS
+    inl = "libk.so".inl
+    outl = "libk.so".outl
+    _kprintf = "libk.so"._kprintf

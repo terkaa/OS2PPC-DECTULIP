@@ -1,0 +1,93 @@
+NAME DD_DEC
+EXETYPE PN
+BASE = 0x02000000
+IMPORTS
+    CslThreadCreateInit = "libmk.so".CslThreadCreateInit
+    CslThreadExitInit = "libmk.so".CslThreadExitInit
+    CslThreadGetIdInit = "libmk.so".CslThreadGetIdInit
+    CslThreadGetStackInit = "libmk.so".CslThreadGetStackInit
+    CslThreadGetStackSizeInit = "libmk.so".CslThreadGetStackSizeInit
+    CslThreadAtExitInit = "libmk.so".CslThreadAtExitInit
+    mk_init = "libmk.so".mk_init
+    pns_init = "libpnw.so".pns_init
+    cthread_init = "libcth.so".cthread_init
+    cthread_stack_size = "libcth.so".cthread_stack_size
+    _cthread_exit_routine = "libcth.so"._cthread_exit_routine
+    environ = "libpnw.so".environ
+    libc_init = "libcw.so".libc_init
+    libc_init_routine = "libcw.so".libc_init_routine
+    cthread_exit = "libcth.so".cthread_exit
+    abort = "libcw.so".abort
+    PN_ThreadBeginLock = "libcth.so".PN_ThreadBeginLock
+    PN_ThreadBeginArray = "libcth.so".PN_ThreadBeginArray
+    PN_ArrayIndex = "libcth.so".PN_ArrayIndex
+    mutex_lock_solid = "libcth.so".mutex_lock_solid
+    mutex_unlock_solid = "libcth.so".mutex_unlock_solid
+    dd_init_debug_log = "libddutl.so".dd_init_debug_log
+    Printf = "libddutl.so".Printf
+    dd_rpc_init_kernel = "libdddrv.so".dd_rpc_init_kernel
+    dd_rpc_init_generic = "libdddrv.so".dd_rpc_init_generic
+    dd_modify_service_port = "libdddrv.so".dd_modify_service_port
+    dd_rpc_init_lan = "libland.so".dd_rpc_init_lan
+    ddhrmsrv_server = "libhrmw.so".ddhrmsrv_server
+    dd_gen_drv_server = "libdddrv.so".dd_gen_drv_server
+    dd_lan_drv_server = "libland.so".dd_lan_drv_server
+    ddhrmsrv_signature = "libhrmw.so".ddhrmsrv_signature
+    ddhrmsrv_buffer_size = "libhrmw.so".ddhrmsrv_buffer_size
+    ddhrmsrv_server_init = "libhrmw.so".ddhrmsrv_server_init
+    port_create_portclass = "libmk.so".port_create_portclass
+    _mk_portspace_self_ = "libmk.so"._mk_portspace_self_
+    DriverReady = "libddutl.so".DriverReady
+    mk_msg_server = "libmk.so".mk_msg_server
+    notify_server = "libmk.so".notify_server
+    HRM_ObjectLookupPortByName = "libhrmw.so".HRM_ObjectLookupPortByName
+    DO_getListOfChildrenPorts = "libhrmw.so".DO_getListOfChildrenPorts
+    DO_getObjectTypeInfo = "libhrm.so".DO_getObjectTypeInfo
+    DO_subtypeIOAddress = "libhrmw.so".DO_subtypeIOAddress
+    DO_subtypeIrqLevel = "libhrmw.so".DO_subtypeIrqLevel
+
+    DO_subtypeBusPCI = "libhrmw.so".DO_subtypeBusPCI
+    DO_getIOAddressTargets = "libhrm.so".DO_getIOAddressTargets
+    pioInit = "libddpio.so".pioInit
+
+    pioAccess = "libddpio.so".pioAccess
+    _mk_task_self_ = "libmk.so"._mk_task_self_
+    task_self = "libmk.so".task_self
+    task_get_special_port = "libmk.so".task_get_special_port
+    vm_map = "libmk.so".vm_map
+    vm_deallocate = "libmk.so".vm_deallocate
+
+    HRM_ComboFindAndAddInst = "libhrmw.so".HRM_ComboFindAndAddInst
+    HRM_ObjectIOAddress = "libhrmw.so".HRM_ObjectIOAddress
+    port_create = "libmk.so".port_create
+    port_move_member = "libmk.so".port_move_member
+    port_get_set_status = "libmk.so".port_get_set_status
+    port_create_set = "libmk.so".port_create_set
+    port_insert_right = "libmk.so".port_insert_right
+    foo_pioProcVirtAddr = "libddpio.so".foo_pioProcVirtAddr
+    _mk_vmspace_self_ = "libmk.so"._mk_vmspace_self_
+    vm_read = "libmk.so".vm_read
+    io_control_port = "libpnw.so".io_control_port
+    dma_control_port = "libpnw.so".dma_control_port
+    host_control_port = "libpnw.so".host_control_port
+    vm_allocate = "libmk.so".vm_allocate
+    io_wiring_list_allocate = "libmk.so".io_wiring_list_allocate
+    io_wiring_list_destroy = "libmk.so".io_wiring_list_destroy
+    io_wire = "libmk.so".io_wire
+    io_unwire = "libmk.so".io_unwire
+    io_virt_to_phys = "libmk.so".io_virt_to_phys
+
+    foo_vmRegWrite32 = "libddpio.so".foo_vmRegWrite32
+    malloc = "libcw.so".malloc
+    free = "libcw.so".free
+    cthread_fork = "libcth.so".cthread_fork
+    cthread_detach = "libcth.so".cthread_detach
+    thread_switch = "libmk.so".thread_switch
+    DD_LanReceive = "libalan.so".DD_LanReceive
+    port_deallocate = "libmk.so".port_deallocate
+
+io_inthdlr_wait = "libmk.so".io_inthdlr_wait
+
+HRM_ObjectInitIntRtn = "libhrmw.so".HRM_ObjectInitIntRtn
+
+HRM_ObjectRequestInstance = "libhrmw.so".HRM_ObjectRequestInstance

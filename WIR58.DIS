@@ -1,0 +1,69 @@
+
+/mnt/data/DEC58B.DYN:	file format elf32-powerpcle
+
+Disassembly of section .text:
+
+02003644 <phys>:
+ 200367c:      	stw 30, 20(1)
+ 2003680:      	lwz 12, 96(31)
+ 2003684:      	lwz 3, -4(12)
+ 2003688:      	cmpwi	3, 0
+ 200368c:      	bt	2, 0x2003698 <phys+0x54>
+ 2003690:      	cmpwi	29, 0
+ 2003694:      	bf	2, 0x20036a0 <phys+0x5c>
+ 2003698:      	li 3, -1
+ 200369c:      	b 0x20036f8 <phys+0xb4>
+ 20036a0:      	addi 6, 1, 28
+ 20036a4:      	addi 7, 1, 24
+ 20036a8:      	addi 8, 1, 20
+ 20036ac:      	ori 4, 11, 0
+ 20036b0:      	li 5, 1
+ 20036b4:      	bl 0x2005d40
+ 20036b8:      	cmpwi	3, 0
+ 20036bc:      	bf	2, 0x20036f8 <phys+0xb4>
+ 20036c0:      	lwz 12, 24(1)
+ 20036c4:      	cmpwi	12, 0
+
+/mnt/data/DEC58B.DYN:	file format elf32-powerpcle
+
+Disassembly of section .text:
+
+02003864 <d53_free>:
+ 2003890:      	cmpwi	12, 0
+ 2003894:      	bt	2, 0x20038cc <d53_free+0x68>
+ 2003898:      	lwz 12, 96(30)
+ 200389c:      	lwz 3, 432(31)
+ 20038a0:      	cmpwi	3, 0
+ 20038a4:      	bt	2, 0x20038cc <d53_free+0x68>
+ 20038a8:      	lwz 4, 0(31)
+ 20038ac:      	lwz 5, 4(31)
+ 20038b0:      	bl 0x2005d48
+
+/mnt/data/DEC58B.DYN:	file format elf32-powerpcle
+
+Disassembly of section .text:
+
+0200394c <d53_alloc>:
+ 20039fc:      	lwz 5, 0(26)
+ 2003a00:      	lwz 25, 112(30)
+ 2003a04:      	lwz 6, 0(25)
+ 2003a08:      	lwz 7, -4(10)
+ 2003a0c:      	ori 4, 31, 0
+ 2003a10:      	crclr	6
+
+/mnt/data/DEC58B.DYN:	file format elf32-powerpcle
+
+Disassembly of section .text:
+
+0200394c <d53_alloc>:
+ 2003b90:      	stw 11, 412(28)
+ 2003b94:      	addi 8, 28, 12
+ 2003b98:      	addi 9, 28, 412
+ 2003b9c:      	addi 10, 28, 416
+ 2003ba0:      	lwz 3, 4(28)
+ 2003ba4:      	lwz 4, 96(30)
+ 2003ba8:      	lwz 4, -4(4)
+ 2003bac:      	lwz 5, 0(28)
+ 2003bb0:      	mr	6, 31
+ 2003bb4:      	li 7, 3
+ 2003bb8:      	bl 0x2005d68
