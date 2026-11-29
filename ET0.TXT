@@ -1,0 +1,14 @@
+# Illustrative et0 stanza only. Do not replace the entire LOGDEV.STZ with this file.
+# Confirm the driver path and resource against your working system.
+et0:
+    dev_class               = lan
+    dev_subclass            = ""
+    driver_name             = ethdd
+    driver_per_resource     = false
+    driver_default_priority = 32
+    driver_max_priority     = 16
+    driver_default_policy   = POLICY_TIMESHARE
+    hrm_resource            = pci1/21011:1
+    driver_path             = "filesets/bootstrap_fs/machserv/dd_eth"
+    driver_args             = ""
+# Use driver_args = "-d" for diagnostics.

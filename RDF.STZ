@@ -1,0 +1,1057 @@
+# Stanza file describing Resources and Resource Groups
+#
+
+# Generic OPL-3
+# Supports MIDI playback through Yamaha YMF262 (OPL3) FM Synthesis chip
+# POS2 is I/O base address
+# 0=0x388-F8A (PAS 16), 1=0x220-226 (SB 16-conflicts with Token Ring),
+# 2=0x388-38B (MS_SOUND), 3=0x240-246 (SB 16)
+# POS3 chooses configuration register (PAS16)
+
+opl3:
+        dev_class       = midi
+        adap_name       = "OPL-3 MIDI"
+        machine_id      = "00FE"
+        setting         = "pos:2:00000000,io:audio_midi_io:0388-F8A"
+        setting         = "pos:2:00000001,io:audio_midi_io:0220-0226"
+        setting         = "pos:2:00000010,io:audio_midi_io:0240-0246"
+        setting         = "pos:2:00000011,io:audio_midi_io:0388-38B"
+        setting         = "pos:3:00000000,io:audio_config_io:9A01"
+
+ppc_planar_midi_carolina:
+        dev_class       = midi
+        adap_name       = "OPL-3 MIDI"
+        machine_id      = "6070"
+        setting         = "io:audio_midi_io:0240-0246"
+        setting         = "io:cs4232_midi_io:0538-053E"
+
+
+#
+# The following devices define planar resources
+#
+
+# In Hrm this device will in the form: "isa0/pci_access_device:-x"
+# Where x is the index of the built_in 'pci_access_device' entry for This
+# Machine.  for instance, for carolina it is 11 th.
+#                       isa0/pci_access_device:-11
+# Drivers need to follow HRM Grant-Yield protocol to grab this device.
+
+pci_access_device:
+        dev_class       = pciaccessdevice
+        setting         = "io:io_index:cf8-cfb"
+        setting         = "io:io_data:cfc-cff"
+
+#pcmcia adapter: this device is added as a bus.
+# on woodfield-prime and wiltwick
+#
+#
+# hw_id       : The PCMCIA server supports currently two types of bus adapters,
+#               namely, Intel (id  = 1) and Ricoh (id = 2)
+# mem setting : The IO memories are used to map the PC Card CIS and
+#               Configuration register mapping.
+#               Distinct ranges are used for each socket. More over the
+#               the socket for which a range is meant for, is determined by
+#               numeric that follows "socket_cfg" or "socket_cis" in
+#               the subclass string.
+#               For e.g., 10th character in "socket_cis0", indicates that the
+#               range d0000-d0fff is meant for first socket's CIS. The minimum
+#               length of this range should be 4K.
+# irq_setting : Though the PCMCIA host adapter does not restrain the
+#               irq's for the status change interrupt, the particular
+#               implementation may, like wiltwick etc. Though irq 10,
+#               11 are permitted, they are reserved for other purposes
+#               on wiltwick, and can not be used for this purpose.
+#
+# On wiltwick and woodfield prime
+
+pcmcia_adapter0:
+        dev_class       = pcmciabus
+        adap_name       = "PCMCIA Adapter"
+        hw_id           = "2"
+        setting         = "io:io_3e0:3e0-3e1"
+        setting         = "mem:socket_cis0:d0000-d0fff"
+        setting         = "mem:socket_cfg0:d1000-d1fff"
+        setting         = "mem:socket_cis1:d2000-d2fff"
+        setting         = "mem:socket_cfg1:d3000-d3fff"
+        setting         = "irq:pcmcia0_irq:5"
+        setting         = "intrtn:pcmcia0_intrtn:0"
+21011:
+        dev_class       = LAN
+        adap_name       = "DEC DC21040 Ether"
+        machine_id      = "9999"
+        pci_do_bars     = "1"
+        setting         = "irq:dec_irq:9"
+        setting         = "intrtn:dec_irtn:0"
+#ncr scsi 810 on Motorola machine Comet
+11000:
+        dev_class       = ncrscsi
+        adap_name       = "NCR PCI SCSI"
+        machine_id      = "9998"
+        pci_do_bars     = "1"
+        setting         = "irq:scsi_irq:e"
+        setting         = "intrtn:scsi_irtn:0"
+
+#ncr scsi 810 on Motorola machine Blackhawk
+11000:
+        dev_class       = ncrscsi
+        adap_name       = "NCR PCI SCSI"
+        machine_id      = "9999"
+        pci_do_bars     = "1"
+        setting         = "irq:scsi_irq:e"
+        setting         = "intrtn:scsi_irtn:0"
+
+#ncr scsi 810 on Carolina
+11000:
+        dev_class       = ncrscsi
+        adap_name       = "NCR PCI SCSI"
+        machine_id      = "6070"
+        pci_do_bars     = "1"
+        setting         = "irq:scsi_irq:f"
+        setting         = "intrtn:scsi_irtn:0"
+
+#ncr scsi 810 on WiltWick
+11000:
+        dev_class       = ncrscsi
+        adap_name       = "NCR PCI SCSI"
+        machine_id      = "6040"
+        pci_do_bars     = "1"
+        setting         = "irq:scsi_irq:d"
+        setting         = "intrtn:scsi_irtn:0"
+
+#ncr scsi 810 on Woodfield Prime
+11000:
+        dev_class       = ncrscsi
+        adap_name       = "NCR PCI SCSI"
+        machine_id      = "6042"
+        pci_do_bars     = "1"
+        setting         = "irq:scsi_irq:d"
+        setting         = "intrtn:scsi_irtn:0"
+
+#ncr scsi 810 on Woodfield
+11000:
+        dev_class       = ncrscsi
+        adap_name       = "NCR PCI SCSI"
+        machine_id      = "6020"
+        pci_do_bars     = "1"
+        setting         = "irq:scsi_irq:d"
+        setting         = "intrtn:scsi_irtn:0"
+
+#ncr scsi 810 on Delmar/SouthWind
+11000:
+        dev_class       = ncrscsi
+        adap_name       = "NCR PCI SCSI"
+        machine_id      = "6050"
+        pci_do_bars     = "1"
+        setting         = "irq:scsi_irq:f"
+        setting         = "intrtn:scsi_irtn:0"
+
+#ncr scsi 810 on Sandalfoot:
+11000:
+        dev_class       = ncrscsi
+        adap_name       = "NCR PCI SCSI"
+        machine_id      = "00FE"
+        pci_do_bars     = "1"
+        setting         = "irq:scsi_irq:d"
+        setting         = "intrtn:scsi_irtn:0"
+
+#ppc_planar_scsi 825:
+31000:
+        dev_class       = ncrscsi
+        adap_name       = "PPC PCI SCSI"
+        machine_id      = "9998"
+        pci_do_bars     = "1"
+        setting         = "irq:scsi_irq:e"
+        setting         = "intrtn:scsi_irtn:0"
+
+#ppc_planar_scsi 825:
+31000:
+        dev_class       = ncrscsi
+        adap_name       = "PPC PCI SCSI"
+        machine_id      = "9999"
+        pci_do_bars     = "1"
+        setting         = "irq:scsi_irq:e"
+        setting         = "intrtn:scsi_irtn:0"
+
+#ppc_planar_scsi 825:
+31000:
+        dev_class       = ncrscsi
+        adap_name       = "PPC PCI SCSI"
+        machine_id      = "6050"
+        pci_do_bars     = "1"
+        setting         = "irq:scsi_irq:f"
+        setting         = "intrtn:scsi_irtn:0"
+
+#ppc_planar_scsi 825:
+31000:
+        dev_class       = ncrscsi
+        adap_name       = "PPC PCI SCSI"
+        machine_id      = "00FE"
+        pci_do_bars     = "1"
+        setting         = "irq:scsi_irq:f"
+        setting         = "intrtn:scsi_irtn:0"
+
+#ppc_planar_scsi 825:
+31000:
+        dev_class       = ncrscsi
+        adap_name       = "PPC PCI SCSI"
+        machine_id      = "6070"
+        pci_do_bars     = "1"
+        setting         = "irq:scsi_irq:f"
+        setting         = "intrtn:scsi_irtn:0"
+
+#IBM Dual async adapter: serial card.
+#mca card.
+
+EEFF:
+        dev_class       = SER
+        adap_name       = "IBM DUAL ASYNC SERIAL ADAPTER"
+        setting         = "intrtn:ser_irtn:0"
+        setting         = pos:2:xxxx000x,io:ser_io:03f8-03ff,irq:ser_irq:4
+        setting         = pos:2:xxxx001x,io:ser_io:02f8-02ff,irq:ser_irq:3
+        setting         = pos:2:xxxx010x,io:ser_io:3220-3227,irq:ser_irq:3
+        setting         = pos:2:xxxx011x,io:ser_io:3228-322f,irq:ser_irq:3
+        setting         = pos:2:xxxx100x,io:ser_io:4220-4227,irq:ser_irq:3
+        setting         = pos:2:xxxx101x,io:ser_io:4228-422f,irq:ser_irq:3
+        setting         = pos:2:xxxx110x,io:ser_io:5220-5227,irq:ser_irq:3
+        setting         = pos:2:xxxx111x,io:ser_io:5228-522f,irq:ser_irq:3
+        setting         = pos:2:1000xxxx,io:ser_io:03f8-03ff,irq:ser_irq:4
+        setting         = pos:2:1001xxxx,io:ser_io:02f8-02ff,irq:ser_irq:3
+        setting         = pos:2:1010xxxx,io:ser_io:3220-3227,irq:ser_irq:3
+        setting         = pos:2:1011xxxx,io:ser_io:3228-322f,irq:ser_irq:3
+        setting         = pos:2:1100xxxx,io:ser_io:4220-4227,irq:ser_irq:3
+        setting         = pos:2:1101xxxx,io:ser_io:4228-422f,irq:ser_irq:3
+        setting         = pos:2:1110xxxx,io:ser_io:5220-5227,irq:ser_irq:3
+        setting         = pos:2:1111xxxx,io:ser_io:5228-522f,irq:ser_irq:3
+
+#ppc_planar_video:
+88B05333:
+        dev_class       = S3
+        adap_name       = "Homestake Video Adapter"
+        pci_access      = "0"
+        setting         = "io:io_42e8:42e8-42e9"
+        setting         = "io:io_46e8:46e8-46e9"
+        setting         = "io:io_4ae8:4ae8-4ae9"
+        setting         = "io:io_82e8:82e8-82e9"
+        setting         = "io:io_86e8:86e8-86e9"
+        setting         = "io:io_8ae8:8ae8-8ae9"
+        setting         = "io:io_8ee8:8ee8-8ee9"
+        setting         = "io:io_92e8:92e8-9ee9"
+        setting         = "io:io_96e8:96e8-96e9"
+        setting         = "io:io_9ae8:9ae8-9ae9"
+        setting         = "io:io_9ee8:9ee8-9ee9"
+        setting         = "io:io_a2e8:a2e8-a2e9"
+        setting         = "io:io_a6e8:a6e8-a6e9"
+        setting         = "io:io_aae8:aae8-aae9"
+        setting         = "io:io_aee8:aee8-aee9"
+        setting         = "io:io_b2e8:b2e8-b2e9"
+        setting         = "io:io_b6e8:b6e8-b6e9"
+        setting         = "io:io_bae8:bae8-bae9"
+        setting         = "io:io_bee8:bee8-bee9"
+        setting         = "io:io_e2e8:e2e8-e2e9"
+        setting         = "io:io_e2ea:e2ea-e2eb"
+        setting         = "io:io_102:102"
+        setting         = "io:io_3c0:3c0-3ca"
+        setting         = "io:io_3cc:3cc"
+        setting         = "io:io_3b4:3b4-3b5"
+        setting         = "io:io_3ba:3ba"
+        setting         = "io:io_3d4:3d4-3d5"
+        setting         = "io:io_3da:3da"
+        setting         = "io:io_3ce:3ce-3cf"
+        setting         = "mem:vga_mem:a0000-bffff"
+        setting         = "mem:video_mem1:2800000-29fffff"
+
+88C05333:
+        dev_class       = S3
+        adap_name       = "Homestake Vision864 Adapter 1"
+        equivalent_dev_id = "88B05333"
+
+88C15333:
+        dev_class       = S3
+        adap_name       = "Homestake Vision864 Adapter 2"
+        equivalent_dev_id = "88B05333"
+
+88115333:
+        dev_class       = S3
+        adap_name       = "S3 Homestake Trio 64"
+        equivalent_dev_id = "88B05333"
+
+
+C24A101C:
+        dev_class       = WD_90C24
+        adap_name       = "Western Digital VGA LCD Controller"
+        pci_access      = "0"
+        setting         = "io:io_23c0:23c0-23cf"
+        setting         = "io:io_102:102"
+        setting         = "io:io_d00:d00-d01"
+        setting         = "io:io_3c0:3c0-3ca"
+        setting         = "io:io_3cc:3cc"
+        setting         = "io:io_3b4:3b4-3b5"
+        setting         = "io:io_3ba:3ba"
+        setting         = "io:io_3d4:3d4-3d5"
+        setting         = "io:io_3da:3da"
+        setting         = "io:io_3ce:3ce-3cf"
+        setting         = "mem:vga_mem:a0000-bffff"
+        setting         = "mem:video_mem1:f00000-ffffff"
+
+9100100E:
+        dev_class       = WEITEK_9100
+        adap_name       = "Weitek Power 9100 Glacier Video Adapter"
+        pci_access      = "1"
+        setting         = "mem:video_mem1:c1800000-c1bfffff"
+        setting         = "mem:mmio_mem:c1000000-c1067fff"
+        setting         = "io:io_3c0:3c0-3ca"
+        setting         = "io:io_3cc:3cc"
+        setting         = "io:io_3b4:3b4-3b5"
+        setting         = "io:io_3ba:3ba"
+        setting         = "io:io_3d4:3d4-3d5"
+        setting         = "io:io_3da:3da"
+        setting         = "io:io_3ce:3ce-3cf"
+        setting         = "mem:vga_mem:a0000-bffff"
+#       setting         = "pos:4:xxxxxxxx,mem:video_mem1:value"
+#       setting         = "pos:5:xxxxxxxx,mem:video_mem2:value"
+#       setting         = "pos:6:xxxxxxxx,mem:video_mem3:value"
+#       setting         = "pos:7:xxxxxxxx,mem:video_mem4:value"
+
+
+#Cirrus Logic CL-GD5434 VGA
+A81013:
+        dev_class       = CIRRUS
+        adap_name       = "Cirrus 5434 2MB PCI"
+        pci_access      = "1"
+        setting         = "io:io_3c0:3c0-3ca"
+        setting         = "io:io_3cc:3cc"
+        setting         = "io:io_3b4:3b4-3b5"
+        setting         = "io:io_3ba:3ba"
+        setting         = "io:io_3d4:3d4-3d5"
+        setting         = "io:io_3da:3da"
+        setting         = "io:io_3ce:3ce-3cf"
+        setting         = "mem:vga_mem:a0000-bffff"
+        setting         = "mem:video_mem1:2000000-2ffffff"
+
+CMOS_type1:
+        dev_class       = CMOS
+        adap_name       = "CMOS ports for standard machines"
+        setting         = "io:io_0:70-71"
+        setting         = "io:io_1:74-75"
+        setting         = "io:io_2:76"
+
+CMOS_type2:
+        dev_class       = CMOS
+        adap_name       = "CMOS ports for IBM PPC Desktop"
+        setting         = "io:io_0:70-71"
+        setting         = "io:io_1:74-75"
+        setting         = "io:io_2:77"
+
+planar_floppy:
+        dev_class       = FLP
+        adap_name       = "Planar Floppy Controller"
+        setting         = "io:fd_io:3f0-3f7,irq:fd_irq:6,arb:fd_arb:2"
+        setting         = "intrtn:fd_irtn:0"
+
+planar_kbd:
+        dev_class       = PS2_KBD
+        adap_name       = "PS/2 Keyboard"
+        setting         = "io:kbd_io:60-64"
+        setting         = "intrtn:kbd_rtn:0,irq:kbd_irq:1"
+
+planar_mouse:
+        dev_class       = PS2_PDP
+        adap_name       = "PS/2 Mouse"
+        setting         = "io:mouse_io:60-64"
+        setting         = "intrtn:mouse_rtn:0,irq:mouse_irq:c"
+
+planar_ide_0:
+        dev_class       = IDE
+        adap_name       = "IDE Disk Controller"
+        setting         = "io:ide_int_reg:838"
+        setting         = "io:ide_ctrl:3f6-3f7"
+        setting         = "io:ide_cmd:1f0-1f7"
+        setting         = "irq:ide_irq:d"
+        setting         = "arb:ide_arb:6"
+        setting         = "intrtn:ide_rtn:0"
+
+planar_ide_1:
+        dev_class       = IDE
+        adap_name       = "IDE Disk Controller"
+        setting         = "io:ide_int_reg:838"
+        setting         = "io:ide_ctrl:376-377"
+        setting         = "io:ide_cmd:170-177"
+        setting         = "irq:ide_irq:d"
+        setting         = "arb:ide_arb:7"
+        setting         = "intrtn:ide_rtn:0"
+
+ppc_planar_parallel:
+        dev_class       = PAR
+        adap_name       = "PPC Planar Parallel Port"
+        setting         = "irq:par_irq:7"
+        setting         = "intrtn:pp_rtn:0"
+        setting         = "io:par_io:03bc-03bf"
+        setting         = "arb:par_arb:1"
+
+ppc_planar_audio_sandalfoot:
+        dev_class       = AUDIO
+        adap_name       = "PPC Planar Audio"
+        setting         = "irq:audio_irq:a"
+        setting         = "intrtn:audio_rtn:0"
+        setting         = "io:audio_wave_io:0830-0833"
+        setting         = "io:audio_beep_io:0042-0061"
+        setting         = "arb:audio_play_arb:6"
+        setting         = "arb:audio_rec_arb:7"
+
+ppc_planar_audio_carolina:
+        dev_class       = AUDIO
+        adap_name       = "PPC Planar Audio"
+        setting         = "irq:audio_irq:5"
+        setting         = "intrtn:audio_rtn:0"
+        setting         = "io:audio_wave_io:0534-0537"
+        setting         = "io:audio_beep_io:0042-0061"
+        setting         = "io:cs4232_slam_io:0279"
+        setting         = "arb:audio_play_arb:0"
+        setting         = "arb:audio_rec_arb:3"
+
+ppc_umcu:
+        dev_class       = PM
+        adap_name       = "PPC UMCU"
+        setting         = "irq:umcu_irq:b"
+        setting         = "intrtn:umcu_rtn:0"
+        setting         = "io:umcu_io:015e8-015ea"
+        setting         = "arb:umcu_arb:1"
+
+LPT:
+        dev_class       = PAR
+        adap_name       = "ISA Planar Parallel Port"
+        setting         = "irq:par_irq:7"
+        setting         = "intrtn:pp_rtn:0"
+        setting         = "io:par_io:03bc-03bf"
+        setting         = "arb:par_arb:1"
+
+COM1:
+        dev_class       = SER
+        adap_name       = "ISA COM 1"
+        setting         = "io:ser_io:3f8-3ff,irq:ser_irq:4"
+        setting         = "intrtn:ser_irtn:0"
+
+COM2:
+        dev_class       = SER
+        adap_name       = "ISA COM 2"
+        setting         = "io:ser_io:2f8-2ff,irq:ser_irq:3"
+        setting         = "intrtn:ser_irtn:0"
+
+#
+# The following section defines Microchannel adapters
+# This information has been translated from .ADF files from option diskettes.
+#
+
+# Note that the video base setting for the XGA adapter is computed
+# based on reading the pos registers and doing some calculations on
+# the pos values.  Thus, there is only one setting entry for the video_base
+# subclass of the mem object for XGA and whatever the values of pos 4 and
+# pos 2 are will match the predicate of xxxxxxxx.
+
+8FDB:
+        dev_class       = XGA
+        adap_name       = "XGA Video Adapter"
+        setting         = "pos:2:xxxx000x,io:io_base:2100-210f"
+        setting         = "pos:2:xxxx110x,io:io_base:2160-216f"
+        setting         = "pos:2:xxxx001x,io:io_base:2110-211f"
+        setting         = "pos:2:xxxx010x,io:io_base:2120-212f"
+        setting         = "pos:2:xxxx011x,io:io_base:2130-213f"
+        setting         = "pos:2:xxxx100x,io:io_base:2140-214f"
+        setting         = "pos:2:xxxx101x,io:io_base:2150-215f"
+        setting         = "pos:2:xxxx111x,io:io_base:2170-217f"
+        setting         = "pos:4:xxxxxxxx,pos:2:xxxxxxxx,mem:video_base:0-3fffff"
+        setting         = "pos:2:0000xxxx,mem:coproc_base:c0000-c1fff"
+        setting         = "pos:2:0001xxxx,mem:coproc_base:c2000-c3fff"
+        setting         = "pos:2:0010xxxx,mem:coproc_base:c4000-c5fff"
+        setting         = "pos:2:0011xxxx,mem:coproc_base:c6000-c7fff"
+        setting         = "pos:2:0100xxxx,mem:coproc_base:c8000-c9fff"
+        setting         = "pos:2:0101xxxx,mem:coproc_base:ca000-cbfff"
+        setting         = "pos:2:0110xxxx,mem:coproc_base:cc000-cdfff"
+        setting         = "pos:2:0111xxxx,mem:coproc_base:ce000-cffff"
+        setting         = "pos:2:1000xxxx,mem:coproc_base:d0000-d1fff"
+        setting         = "pos:2:1001xxxx,mem:coproc_base:d2000-d3fff"
+        setting         = "pos:2:1010xxxx,mem:coproc_base:d4000-d5fff"
+        setting         = "pos:2:1011xxxx,mem:coproc_base:d6000-d7fff"
+        setting         = "pos:2:1100xxxx,mem:coproc_base:d8000-d9fff"
+        setting         = "pos:2:1101xxxx,mem:coproc_base:da000-dbfff"
+        setting         = "pos:2:1110xxxx,mem:coproc_base:dc000-ddfff"
+        setting         = "pos:2:1111xxxx,mem:coproc_base:de000-dffff"
+        setting         = "pos:3:x1101xxx,arb:video_arb:d"
+        setting         = "pos:3:x1100xxx,arb:video_arb:c"
+        setting         = "pos:3:x1011xxx,arb:video_arb:b"
+        setting         = "pos:3:x1010xxx,arb:video_arb:a"
+        setting         = "pos:3:x1001xxx,arb:video_arb:9"
+        setting         = "pos:3:x1000xxx,arb:video_arb:8"
+        setting         = "pos:3:x1110xxx,arb:video_arb:e"
+        setting         = "io:io_3c0:3c0-3ca"
+        setting         = "io:io_3cc:3cc"
+        setting         = "io:io_3b4:3b4-3b5"
+        setting         = "io:io_3ba:3ba"
+        setting         = "io:io_3d4:3d4-3d5"
+        setting         = "io:io_3da:3da"
+        setting         = "io:io_3ce:3ce-3cf"
+        setting         = "mem:vga_mem:a0000-bffff"
+
+8FDA:
+        adap_name       = "XGA-2 Video Adapter"
+        dev_class       = "XGA"
+        equivalent_dev_id = "8FDB"
+
+EF7F:
+        dev_class       = IBM_8514
+        adap_name       = "IBM 8514/A Graphics Adapter"
+        setting         = "io:io_100:100-102"
+        setting         = "io:io_2e8:2e8-2e9"
+        setting         = "io:io_2ea:2ea-2ef"
+        setting         = "io:io_3b0:3b0-3df"
+        setting         = "io:io_6e8:6e8-6e9"
+        setting         = "io:io_ae8:ae8-ae9"
+        setting         = "io:io_ee8:ee8-ee9"
+        setting         = "io:io_12e8:12e8-12e9"
+        setting         = "io:io_16e8:16e8-16e9"
+        setting         = "io:io_1ae8:1ae8-1ae9"
+        setting         = "io:io_1ee8:1ee8-1ee9"
+        setting         = "io:io_22e8:22e8-22e9"
+        setting         = "io:io_42e8:42e8-42e9"
+        setting         = "io:io_46e8:46e8-46e9"
+        setting         = "io:io_4ae8:4ae8-4ae9"
+        setting         = "io:io_42ea:42ea-42ed"
+        setting         = "io:io_82e8:82e8-82e9"
+        setting         = "io:io_86e8:86e8-86e9"
+        setting         = "io:io_8ae8:8ae8-8ae9"
+        setting         = "io:io_8ee8:8ee8-8ee9"
+        setting         = "io:io_92e8:92e8-92e9"
+        setting         = "io:io_96e8:96e8-96e9"
+        setting         = "io:io_9ae8:9ae8-9ae9"
+        setting         = "io:io_a2e8:a2e8-a2e9"
+        setting         = "io:io_a6e8:a6e8-a6e9"
+        setting         = "io:io_aae8:aae8-aae9"
+        setting         = "io:io_aee8:aee8-aee9"
+        setting         = "io:io_b2e8:b2e8-b2e9"
+        setting         = "io:io_b6e8:b6e8-b6e9"
+        setting         = "io:io_bae8:bae8-bae9"
+        setting         = "io:io_bee8:bee8-bee9"
+        setting         = "io:io_c2e8:c2e8-c2e9"
+        setting         = "io:io_c6e8:c6e8-c6e9"
+        setting         = "io:io_cae8:cae8-cae9"
+        setting         = "io:io_cee8:cee8-cee9"
+        setting         = "io:io_d2e8:d2e8-d2e9"
+        setting         = "io:io_d6e8:d6e8-d6e9"
+        setting         = "io:io_dae8:dae8-dae9"
+        setting         = "io:io_dee8:dee8-dee9"
+        setting         = "io:io_e2e8:e2e8-e2e9"
+        setting         = "io:io_e6e8:e6e8-e6e9"
+        setting         = "io:io_eae8:eae8-eae9"
+        setting         = "io:io_eee8:eee8-eee9"
+        setting         = "io:io_f2e8:f2e8-f2e9"
+        setting         = "io:io_f6e8:f6e8-f6e9"
+        setting         = "io:io_fae8:fae8-fae9"
+        setting         = "io:io_fee8:fee8-fee9"
+        setting         = "io:io_3c0:3c0-3ca"
+        setting         = "io:io_3cc:3cc"
+        setting         = "io:io_3b4:3b4-3b5"
+        setting         = "io:io_3ba:3ba"
+        setting         = "io:io_3d4:3d4-3d5"
+        setting         = "io:io_3da:3da"
+        setting         = "io:io_3ce:3ce-3cf"
+        setting         = "mem:vga_mem:a0000-bffff"
+
+ibm_8514:
+        dev_class       = IBM_8514
+        adap_name       = "IBM 8514/A Graphics Adapter"
+        equivalent_dev_id = "EF7F"
+
+
+808A:
+        dev_class       = ATI
+        adap_name       = "ATI with VGA enabled"
+        setting         = "io:io_100:100-105"
+        setting         = "io:io_1ce:1ce-1cf"
+        setting         = "io:io_2e8:2e8-2e9"
+        setting         = "io:io_2ea:2ea-2ef"
+        setting         = "io:io_6e8:6e8-6e9"
+        setting         = "io:io_6ee:6ee-6ef"
+        setting         = "io:io_ae8:ae8-ae9"
+        setting         = "io:io_aee:aee-aef"
+        setting         = "io:io_ee8:ee8-ee9"
+        setting         = "io:io_eee:eee-eef"
+        setting         = "io:io_12e8:12e8-12e9"
+        setting         = "io:io_12ee:12ee-12ef"
+        setting         = "io:io_16e8:16e8-16e9"
+        setting         = "io:io_16ee:16ee-16ef"
+        setting         = "io:io_1ae8:1ae8-1ae9"
+        setting         = "io:io_1aee:1aee-1aef"
+        setting         = "io:io_1ee8:1ee8-1ee9"
+        setting         = "io:io_1eee:1eee-1eef"
+        setting         = "io:io_22e8:22e8-22e9"
+        setting         = "io:io_22ee:22ee-22ef"
+        setting         = "io:io_26ee:26ee-26ef"
+        setting         = "io:io_2aee:2aee-2aef"
+        setting         = "io:io_2eee:2eee-2eef"
+        setting         = "io:io_32ee:32ee-32ef"
+        setting         = "io:io_36ee:36ee-36ef"
+        setting         = "io:io_3aee:3aee-3aef"
+        setting         = "io:io_3eee:3eee-3eef"
+        setting         = "io:io_42e8:42e8-42e9"
+        setting         = "io:io_42ea:42ea-42ef"
+        setting         = "io:io_46e8:46e8-46e9"
+        setting         = "io:io_46ee:46ee-46ef"
+        setting         = "io:io_4ae8:4ae8-4ae9"
+        setting         = "io:io_4aee:4aee-4aef"
+        setting         = "io:io_52ee:52ee-52ef"
+        setting         = "io:io_56ee:56ee-56ef"
+        setting         = "io:io_5aee:5aee-5aef"
+        setting         = "io:io_5eee:5eee-5eef"
+        setting         = "io:io_62ee:62ee-62ef"
+        setting         = "io:io_66ee:66ee-66ef"
+        setting         = "io:io_6aee:6aee-6aef"
+        setting         = "io:io_6eee:6eee-6eef"
+        setting         = "io:io_72ee:72ee-72ef"
+        setting         = "io:io_76ee:76ee-76ef"
+        setting         = "io:io_7aee:7aee-7aef"
+        setting         = "io:io_7eee:7eee-7eef"
+        setting         = "io:io_82e8:82e8-82e9"
+        setting         = "io:io_82ee:82ee-82ef"
+        setting         = "io:io_86e8:86e8-86e9"
+        setting         = "io:io_8ae8:8ae8-8ae9"
+        setting         = "io:io_8ee8:8ee8-8ee9"
+        setting         = "io:io_8eee:8eee-8eef"
+        setting         = "io:io_92e8:92e8-92e9"
+        setting         = "io:io_92ee:92ee-92ef"
+        setting         = "io:io_96e8:96e8-96e9"
+        setting         = "io:io_96ee:96ee-96ef"
+        setting         = "io:io_9ae8:9ae8-9ae9"
+        setting         = "io:io_9aee:9aee-9aef"
+        setting         = "io:io_9ee8:9ee8-9ee9"
+        setting         = "io:io_a2e8:a2e8-a2e9"
+        setting         = "io:io_a2ee:a2ee-a2ef"
+        setting         = "io:io_a6e8:a6e8-a6e9"
+        setting         = "io:io_a6ee:a6ee-a6ef"
+        setting         = "io:io_aae8:aae8-aae9"
+        setting         = "io:io_aee8:aee8-aee9"
+        setting         = "io:io_aaee:aaee-aeef"
+        setting         = "io:io_aeee:aeee-aeef"
+        setting         = "io:io_b2e8:b2e8-b2e9"
+        setting         = "io:io_b2ee:b2ee-b2ef"
+        setting         = "io:io_b6e8:b6e8-b6e9"
+        setting         = "io:io_b6ee:b6ee-b6ef"
+        setting         = "io:io_bae8:bae8-bae9"
+        setting         = "io:io_baee:baee-baef"
+        setting         = "io:io_bee8:bee8-bee9"
+        setting         = "io:io_beee:beee-beef"
+        setting         = "io:io_c2e8:c2e8-c2e9"
+        setting         = "io:io_c2ee:c2ee-c2ef"
+        setting         = "io:io_c6e8:c6e8-c6e9"
+        setting         = "io:io_c6ee:c6ee-c6ef"
+        setting         = "io:io_cae8:cae8-cae9"
+        setting         = "io:io_caee:caee-caef"
+        setting         = "io:io_cee8:cee8-cee9"
+        setting         = "io:io_ceee:ceee-ceef"
+        setting         = "io:io_d2e8:d2e8-d2e9"
+        setting         = "io:io_d2ee:d2ee-d2ef"
+        setting         = "io:io_d6e8:d6e8-d6e9"
+        setting         = "io:io_d6ee:d6ee-d6ef"
+        setting         = "io:io_dae8:dae8-dae9"
+        setting         = "io:io_daee:daee-daef"
+        setting         = "io:io_deee:deee-deef"
+        setting         = "io:io_e2e8:e2e8-e2e9"
+        setting         = "io:io_e2ee:e2ee-e2ef"
+        setting         = "io:io_e6e8:e6e8-e6e9"
+        setting         = "io:io_e6ee:e6ee-e6ef"
+        setting         = "io:io_eae8:eae8-eae9"
+        setting         = "io:io_eee8:eee8-eee9"
+        setting         = "io:io_eeee:eeee-eeef"
+        setting         = "io:io_f6e8:f6e8-f6e9"
+        setting         = "io:io_fee8:fee8-fee9"
+        setting         = "io:io_f2ee:f2ee-f2ef"
+        setting         = "io:io_fae8:fae8-fae9"
+        setting         = "io:io_faee:faee-faef"
+        setting         = "io:io_feee:feee-feef"
+        setting         = "io:io_3c0:3c0-3ca"
+        setting         = "io:io_3cc:3cc"
+        setting         = "io:io_3b4:3b4-3b5"
+        setting         = "io:io_3ba:3ba"
+        setting         = "io:io_3d4:3d4-3d5"
+        setting         = "io:io_3da:3da"
+        setting         = "io:io_3ce:3ce-3cf"
+        setting         = "mem:vga_mem:a0000-bffff"
+
+
+8089:
+        dev_class       = ATI
+        adap_name       = "ATI with VGA disabled"
+        equivalent_dev_id = "808A"
+
+6FC0:
+        adap_name       = "SMC Elite/A Ethernet Adapter"
+        dev_class       = "LAN"
+        setting         = "pos:2:0010000x,io:et_port:200-21f"
+        setting         = "pos:2:0010001x,io:et_port:220-23f"
+        setting         = "pos:2:0010010x,io:et_port:240-25f"
+        setting         = "pos:2:0010011x,io:et_port:260-27f"
+        setting         = "pos:2:0010100x,io:et_port:280-29f"
+        setting         = "pos:2:0010101x,io:et_port:2a0-2bf"
+        setting         = "pos:2:0010110x,io:et_port:2c0-2df"
+        setting         = "pos:2:0010111x,io:et_port:2e0-2ff"
+        setting         = "pos:2:0011000x,io:et_port:300-31f"
+        setting         = "pos:2:0011001x,io:et_port:320-33f"
+        setting         = "pos:2:0011010x,io:et_port:340-35f"
+        setting         = "pos:2:0011011x,io:et_port:360-37f"
+        setting         = "pos:2:0011100x,io:et_port:380-39f"
+        setting         = "pos:2:0011101x,io:et_port:3a0-3bf"
+        setting         = "pos:2:0011110x,io:et_port:3c0-3df"
+        setting         = "pos:2:0011111x,io:et_port:3e0-3ff"
+        setting         = "pos:4:xxxxxx10,mem:et_rom:disabled"
+        setting         = "pos:4:11000000,mem:et_rom:c0000-c3fff"
+        setting         = "pos:4:11000100,mem:et_rom:c4000-c7fff"
+        setting         = "pos:4:11001000,mem:et_rom:c8000-cbfff"
+        setting         = "pos:4:11001100,mem:et_rom:cc000-cffff"
+        setting         = "pos:4:11010000,mem:et_rom:d0000-d3fff"
+        setting         = "pos:4:11010100,mem:et_rom:d4000-d7fff"
+        setting         = "pos:4:11011000,mem:et_rom:d8000-dbfff"
+        setting         = "pos:4:11011100,mem:et_rom:dc000-dffff"
+        setting         = "pos:4:11000001,mem:et_rom:c0000-c7fff"
+        setting         = "pos:4:11001001,mem:et_rom:c8000-cffff"
+        setting         = "pos:4:11010001,mem:et_rom:d0000-d7fff"
+        setting         = "pos:4:11011001,mem:et_rom:d8000-dffff"
+        setting         = "pos:4:11000011,mem:et_rom:c0000-cffff"
+        setting         = "pos:4:11010011,mem:et_rom:d0000-dffff"
+        setting         = "pos:3:1100001x,mem:et_ram:c0000-c3fff"
+        setting         = "pos:3:1100011x,mem:et_ram:c4000-c7fff"
+        setting         = "pos:3:1100101x,mem:et_ram:c8000-cbfff"
+        setting         = "pos:3:1100111x,mem:et_ram:cc000-cffff"
+        setting         = "pos:3:1101001x,mem:et_ram:d0000-d3fff"
+        setting         = "pos:3:1101011x,mem:et_ram:d4000-d7fff"
+        setting         = "pos:3:1101101x,mem:et_ram:d8000-dbfff"
+        setting         = "pos:3:1101111x,mem:et_ram:dc000-dffff"
+        setting         = "pos:5:xxxxxx00,irq:et_irq:3"
+        setting         = "pos:5:xxxxxx01,irq:et_irq:4"
+        setting         = "pos:5:xxxxxx10,irq:et_irq:a"
+        setting         = "pos:5:xxxxxx11,irq:et_irq:f"
+        setting         = "intrtn:smc_eth_irtn:0"
+
+#
+# The following section defines ISA devices
+#
+
+s3:
+        dev_class       = S3
+        adap_name       = "S3 Video Adapter"
+        equivalent_dev_id = "88B05333"
+
+#token ring on sandalfoot
+ibm_tr_adapter_a:
+        adap_name       = "IBM Token-Ring Network 16/4 Adapter/A"
+        dev_class       = "LAN"
+        machine_id      = "00FE"
+        setting         = "pos:2:xxxxxxx0,io:tok_io:a20-a23"
+        setting         = "pos:2:xxxxxxx1,io:tok_io:a24-a27"
+        setting         = "pos:3:xxxxx100,irq:tok_irq:9"
+        setting         = "pos:3:xxxxx101,irq:tok_irq:3"
+        setting         = "pos:3:xxxxx110,irq:tok_irq:6"
+        setting         = "pos:3:xxxxx111,irq:tok_irq:7"
+        setting         = "io:tok_int_io:2f0-2f7"
+        setting         = "pos:4:11001100,mem:tok_rom:cc000-cdfff"
+        setting         = "pos:4:11001110,mem:tok_rom:ce000-cffff"
+        setting         = "pos:4:11010000,mem:tok_rom:d0000-d1fff"
+        setting         = "pos:4:11010010,mem:tok_rom:d2000-d3fff"
+        setting         = "pos:4:11010100,mem:tok_rom:d4000-d5fff"
+        setting         = "pos:4:11010110,mem:tok_rom:d6000-d7fff"
+        setting         = "pos:4:11011000,mem:tok_rom:d8000-d9fff"
+        setting         = "pos:4:11011010,mem:tok_rom:da000-dbfff"
+        setting         = "pos:4:11011100,mem:tok_rom:dc000-ddfff"
+        setting         = "pos:4:11011110,mem:tok_rom:de000-dffff"
+        setting         = "pos:4:11001000,mem:tok_rom:c8000-c9fff"
+        setting         = "pos:4:11001010,mem:tok_rom:ca000-cbfff"
+        setting         = "pos:4:11100000,mem:tok_rom:e0000-e1fff"
+        setting         = "pos:5:11001000,mem:tok_ram:c8000-cbfff"
+        setting         = "pos:5:11001100,mem:tok_ram:cc000-cffff"
+        setting         = "pos:5:11010000,mem:tok_ram:d0000-d3fff"
+        setting         = "pos:5:11010100,mem:tok_ram:d4000-d7fff"
+        setting         = "pos:5:11011000,mem:tok_ram:d8000-dffff"
+        setting         = "intrtn:tok_irtn:0"
+
+#token ring on delmar/southwind
+ibm_tr_adapter_a:
+        adap_name       = "IBM Token-Ring Network 16/4 Adapter/A"
+        dev_class       = "LAN"
+        machine_id      = "6050"
+        setting         = "pos:2:xxxxxxx0,io:tok_io:a20-a23"
+        setting         = "pos:2:xxxxxxx1,io:tok_io:a24-a27"
+        setting         = "pos:3:xxxxx100,irq:tok_irq:9"
+        setting         = "pos:3:xxxxx101,irq:tok_irq:3"
+        setting         = "pos:3:xxxxx110,irq:tok_irq:6"
+        setting         = "pos:3:xxxxx111,irq:tok_irq:7"
+        setting         = "io:tok_int_io:2f0-2f7"
+        setting         = "pos:4:11001100,mem:tok_rom:cc000-cdfff"
+        setting         = "pos:4:11001110,mem:tok_rom:ce000-cffff"
+        setting         = "pos:4:11010000,mem:tok_rom:d0000-d1fff"
+        setting         = "pos:4:11010010,mem:tok_rom:d2000-d3fff"
+        setting         = "pos:4:11010100,mem:tok_rom:d4000-d5fff"
+        setting         = "pos:4:11010110,mem:tok_rom:d6000-d7fff"
+        setting         = "pos:4:11011000,mem:tok_rom:d8000-d9fff"
+        setting         = "pos:4:11011010,mem:tok_rom:da000-dbfff"
+        setting         = "pos:4:11011100,mem:tok_rom:dc000-ddfff"
+        setting         = "pos:4:11011110,mem:tok_rom:de000-dffff"
+        setting         = "pos:4:11001000,mem:tok_rom:c8000-c9fff"
+        setting         = "pos:4:11001010,mem:tok_rom:ca000-cbfff"
+        setting         = "pos:4:11100000,mem:tok_rom:e0000-e1fff"
+        setting         = "pos:5:11001000,mem:tok_ram:c8000-cbfff"
+        setting         = "pos:5:11001100,mem:tok_ram:cc000-cffff"
+        setting         = "pos:5:11010000,mem:tok_ram:d0000-d3fff"
+        setting         = "pos:5:11010100,mem:tok_ram:d4000-d7fff"
+        setting         = "pos:5:11011000,mem:tok_ram:d8000-dffff"
+        setting         = "intrtn:tok_irtn:0"
+
+#token ring on carolina
+ibm_tr_adapter_a:
+        adap_name       = "IBM Token-Ring Network 16/4 Adapter/A"
+        dev_class       = "LAN"
+        machine_id      = "6070"
+        setting         = "pos:2:xxxxxxx0,io:tok_io:a20-a23"
+        setting         = "pos:2:xxxxxxx1,io:tok_io:a24-a27"
+        setting         = "pos:3:xxxxx100,irq:tok_irq:9"
+        setting         = "pos:3:xxxxx101,irq:tok_irq:3"
+        setting         = "pos:3:xxxxx110,irq:tok_irq:6"
+        setting         = "pos:3:xxxxx111,irq:tok_irq:7"
+        setting         = "io:tok_int_io:2f0-2f7"
+        setting         = "pos:4:11001100,mem:tok_rom:cc000-cdfff"
+        setting         = "pos:4:11001110,mem:tok_rom:ce000-cffff"
+        setting         = "pos:4:11010000,mem:tok_rom:d0000-d1fff"
+        setting         = "pos:4:11010010,mem:tok_rom:d2000-d3fff"
+        setting         = "pos:4:11010100,mem:tok_rom:d4000-d5fff"
+        setting         = "pos:4:11010110,mem:tok_rom:d6000-d7fff"
+        setting         = "pos:4:11011000,mem:tok_rom:d8000-d9fff"
+        setting         = "pos:4:11011010,mem:tok_rom:da000-dbfff"
+        setting         = "pos:4:11011100,mem:tok_rom:dc000-ddfff"
+        setting         = "pos:4:11011110,mem:tok_rom:de000-dffff"
+        setting         = "pos:4:11001000,mem:tok_rom:c8000-c9fff"
+        setting         = "pos:4:11001010,mem:tok_rom:ca000-cbfff"
+        setting         = "pos:4:11100000,mem:tok_rom:e0000-e1fff"
+        setting         = "pos:5:11001000,mem:tok_ram:c8000-cbfff"
+        setting         = "pos:5:11001100,mem:tok_ram:cc000-cffff"
+        setting         = "pos:5:11010000,mem:tok_ram:d0000-d3fff"
+        setting         = "pos:5:11010100,mem:tok_ram:d4000-d7fff"
+        setting         = "pos:5:11011000,mem:tok_ram:d8000-dffff"
+        setting         = "intrtn:tok_irtn:0"
+
+
+#token ring on motorola Comet
+ibm_tr_adapter_a:
+        adap_name       = "IBM Token-Ring Network 16/4 Adapter/A"
+        dev_class       = "LAN"
+        machine_id      = "9998"
+        setting         = "pos:2:xxxxxxx0,io:tok_io:a20-a23"
+        setting         = "pos:2:xxxxxxx1,io:tok_io:a24-a27"
+        setting         = "pos:3:xxxxx100,irq:tok_irq:9"
+        setting         = "pos:3:xxxxx101,irq:tok_irq:3"
+        setting         = "pos:3:xxxxx110,irq:tok_irq:6"
+        setting         = "pos:3:xxxxx111,irq:tok_irq:7"
+        setting         = "io:tok_int_io:2f0-2f7"
+        setting         = "pos:4:11001100,mem:tok_rom:cc000-cdfff"
+        setting         = "pos:4:11001110,mem:tok_rom:ce000-cffff"
+        setting         = "pos:4:11010000,mem:tok_rom:d0000-d1fff"
+        setting         = "pos:4:11010010,mem:tok_rom:d2000-d3fff"
+        setting         = "pos:4:11010100,mem:tok_rom:d4000-d5fff"
+        setting         = "pos:4:11010110,mem:tok_rom:d6000-d7fff"
+        setting         = "pos:4:11011000,mem:tok_rom:d8000-d9fff"
+        setting         = "pos:4:11011010,mem:tok_rom:da000-dbfff"
+        setting         = "pos:4:11011100,mem:tok_rom:dc000-ddfff"
+        setting         = "pos:4:11011110,mem:tok_rom:de000-dffff"
+        setting         = "pos:4:11001000,mem:tok_rom:c8000-c9fff"
+        setting         = "pos:4:11001010,mem:tok_rom:ca000-cbfff"
+        setting         = "pos:4:11100000,mem:tok_rom:e0000-e1fff"
+        setting         = "pos:5:11001000,mem:tok_ram:c8000-cbfff"
+        setting         = "pos:5:11001100,mem:tok_ram:cc000-cffff"
+        setting         = "pos:5:11010000,mem:tok_ram:d0000-d3fff"
+        setting         = "pos:5:11010100,mem:tok_ram:d4000-d7fff"
+        setting         = "pos:5:11011000,mem:tok_ram:d8000-dffff"
+        setting         = "intrtn:tok_irtn:0"
+
+#token ring on motorola Blackhawk
+ibm_tr_adapter_a:
+        adap_name       = "IBM Token-Ring Network 16/4 Adapter/A"
+        dev_class       = "LAN"
+        machine_id      = "9999"
+        setting         = "pos:2:xxxxxxx0,io:tok_io:a20-a23"
+        setting         = "pos:2:xxxxxxx1,io:tok_io:a24-a27"
+        setting         = "pos:3:xxxxx100,irq:tok_irq:9"
+        setting         = "pos:3:xxxxx101,irq:tok_irq:3"
+        setting         = "pos:3:xxxxx110,irq:tok_irq:6"
+        setting         = "pos:3:xxxxx111,irq:tok_irq:7"
+        setting         = "io:tok_int_io:2f0-2f7"
+        setting         = "pos:4:11001100,mem:tok_rom:cc000-cdfff"
+        setting         = "pos:4:11001110,mem:tok_rom:ce000-cffff"
+        setting         = "pos:4:11010000,mem:tok_rom:d0000-d1fff"
+        setting         = "pos:4:11010010,mem:tok_rom:d2000-d3fff"
+        setting         = "pos:4:11010100,mem:tok_rom:d4000-d5fff"
+        setting         = "pos:4:11010110,mem:tok_rom:d6000-d7fff"
+        setting         = "pos:4:11011000,mem:tok_rom:d8000-d9fff"
+        setting         = "pos:4:11011010,mem:tok_rom:da000-dbfff"
+        setting         = "pos:4:11011100,mem:tok_rom:dc000-ddfff"
+        setting         = "pos:4:11011110,mem:tok_rom:de000-dffff"
+        setting         = "pos:4:11001000,mem:tok_rom:c8000-c9fff"
+        setting         = "pos:4:11001010,mem:tok_rom:ca000-cbfff"
+        setting         = "pos:4:11100000,mem:tok_rom:e0000-e1fff"
+        setting         = "pos:5:11001000,mem:tok_ram:c8000-cbfff"
+        setting         = "pos:5:11001100,mem:tok_ram:cc000-cffff"
+        setting         = "pos:5:11010000,mem:tok_ram:d0000-d3fff"
+        setting         = "pos:5:11010100,mem:tok_ram:d4000-d7fff"
+        setting         = "pos:5:11011000,mem:tok_ram:d8000-dffff"
+        setting         = "intrtn:tok_irtn:0"
+
+vga:
+        dev_class       = VGA
+        adap_name       = "VGA Video Adapter"
+        setting         = "io:io_3c0:3c0-3ca"
+        setting         = "io:io_3cc:3cc"
+        setting         = "io:io_3b4:3b4-3b5"
+        setting         = "io:io_3ba:3ba"
+        setting         = "io:io_3d4:3d4-3d5"
+        setting         = "io:io_3da:3da"
+        setting         = "io:io_3ce:3ce-3cf"
+        setting         = "mem:vga_mem:a0000-bffff"
+
+90EE:
+        dev_class       = SVGA
+        adap_name       = "SVGA Video Adapter/A"
+        setting         = "pos:2:xxxx110x,io:io_base:2160-216f"
+        setting         = "pos:2:xxxx001x,io:io_base:2110-211f"
+        setting         = "pos:2:xxxx010x,io:io_base:2120-212f"
+        setting         = "pos:2:xxxx011x,io:io_base:2130-213f"
+        setting         = "pos:2:xxxx100x,io:io_base:2140-214f"
+        setting         = "pos:2:xxxx101x,io:io_base:2150-215f"
+        setting         = "pos:2:xxxx111x,io:io_base:2170-217f"
+        setting         = "pos:2:xxxx000x,io:io_base:2100-210f"
+        setting         = "io:io_3c0:3c0-3ca"
+        setting         = "io:io_3cc:3cc"
+        setting         = "io:io_3b4:3b4-3b5"
+        setting         = "io:io_3ba:3ba"
+        setting         = "io:io_3d4:3d4-3d5"
+        setting         = "io:io_3da:3da"
+        setting         = "io:io_3ce:3ce-3cf"
+        setting         = "mem:vga_mem:a0000-bffff"
+
+# 3Com EtherLink II Ethernet Adapter
+# POS:0: is I/O base address select jumpers  (2E0 is LS bit)
+# POS:1: is Memory base address jumpers      (DC000 is LS bit)
+# POS:2: chooses software selected DMA channel
+# POS:3: chooses software selected IRQ level
+
+3com_etherlink_II:
+        adap_name       = "3Com EtherLink II Ethernet Adapter"
+        dev_class       = LAN
+        setting         = "pos:2:00000001,io:3com_eth_io:2e0-2ef,io:3com_exp_io:6e0-6ef"
+        setting         = "pos:2:00000010,io:3com_eth_io:2a0-2af,io:3com_exp_io:6a0-6af"
+        setting         = "pos:2:00000100,io:3com_eth_io:280-28f,io:3com_exp_io:680-68f"
+        setting         = "pos:2:00001000,io:3com_eth_io:250-25f,io:3com_exp_io:650-65f"
+        setting         = "pos:2:00010000,io:3com_eth_io:350-35f,io:3com_exp_io:750-75f"
+        setting         = "pos:2:00100000,io:3com_eth_io:330-33f,io:3com_exp_io:730-73f"
+        setting         = "pos:2:01000000,io:3com_eth_io:310-31f,io:3com_exp_io:710-71f"
+        setting         = "pos:2:10000000,io:3com_eth_io:300-30f,io:3com_exp_io:700-70f"
+        setting         = "pos:3:xxx00001,mem:3com_eth_mem:dc000-ddfff"
+        setting         = "pos:3:xxx00010,mem:3com_eth_mem:d8000-d9fff"
+        setting         = "pos:3:xxx00100,mem:3com_eth_mem:cc000-cdfff"
+        setting         = "pos:3:xxx01000,mem:3com_eth_mem:c8000-c9fff"
+        setting         = "pos:4:xxxxxx01,arb:3com_eth_arb:1"
+        setting         = "pos:4:xxxxxx10,arb:3com_eth_arb:2"
+        setting         = "pos:4:xxxxxx11,arb:3com_eth_arb:3"
+        setting         = "pos:5:xxxxx010,irq:3com_eth_irq:2"
+        setting         = "pos:5:xxxxx011,irq:3com_eth_irq:3"
+        setting         = "pos:5:xxxxx100,irq:3com_eth_irq:4"
+        setting         = "pos:5:xxxxx101,irq:3com_eth_irq:5"
+        setting         = "intrtn:3com_eth_irtn:0"
+
+# Adaptec 1540/2 SCSI Adapter
+# POS2 gives jumper settings for I/O base
+# POS3 gives jumper settings for IRQ channel
+#  io_base[POS2] = { 0x334, 0x330, 0x234, 0x230, 0x134, 0x130 }
+#      irq[POS3] = { 9, a, b, c, d, e }
+#      DMA[POS4] = { 0, 5, 6, 7 }
+#
+adaptec_1540:
+        dev_class       = "adscsi"
+        adap_name       = "Adaptec 1540/2 SCSI Controller"
+        setting         = "pos:2:xxxxx000,io:scsi_io:334-337"
+        setting         = "pos:2:xxxxx001,io:scsi_io:330-333"
+        setting         = "pos:2:xxxxx010,io:scsi_io:234-237"
+        setting         = "pos:2:xxxxx011,io:scsi_io:230-233"
+        setting         = "pos:2:xxxxx100,io:scsi_io:134-137"
+        setting         = "pos:2:xxxxx101,io:scsi_io:130-133"
+        setting         = "pos:3:xxxxx000,irq:scsi_irq:9"
+        setting         = "pos:3:xxxxx001,irq:scsi_irq:a"
+        setting         = "pos:3:xxxxx010,irq:scsi_irq:b"
+        setting         = "pos:3:xxxxx011,irq:scsi_irq:c"
+        setting         = "pos:3:xxxxx100,irq:scsi_irq:d"
+        setting         = "pos:3:xxxxx101,irq:scsi_irq:e"
+        setting         = "pos:4:xxxxx000,io:dma_io:a-b,arb:scsi_arb:0"
+        setting         = "pos:4:xxxxx001,io:dma_io:d4-d6,arb:scsi_arb:5"
+        setting         = "pos:4:xxxxx010,io:dma_io:d4-d6,arb:scsi_arb:6"
+        setting         = "pos:4:xxxxx011,io:dma_io:d4-d6,arb:scsi_arb:7"
+        setting         = "intrtn:scsi_irtn:0"
+
+ide_ctlr_0:
+        dev_class       = IDE
+        adap_name       = "IDE Disk Controller"
+        setting         = "io:ide_ctrl:3f6-3f7"
+        setting         = "io:ide_cmd:1f0-1f7"
+        setting         = "irq:ide_irq:e"
+        setting         = "intrtn:ide_rtn:0"
+
+ide_ctlr_1:
+        dev_class       = IDE
+        adap_name       = "IDE Disk Controller"
+        setting         = "io:ide_ctrl:376-377"
+        setting         = "io:ide_cmd:170-177"
+        setting         = "irq:ide_irq:b"
+        setting         = "intrtn:ide_rtn:0"
+
+isa_ethernet:
+        adap_name       = "IBM ISA Ethernet Adapter/A"
+        dev_class       = "LAN"
+        setting         = "io:et_ioset:278-278"
+        setting         = "pos:2:0000xxxx,io:et_port:0300-031f"
+        setting         = "pos:2:0001xxxx,io:et_port:0240-025f"
+        setting         = "pos:2:0010xxxx,io:et_port:0280-029f"
+        setting         = "pos:2:0011xxxx,io:et_port:02c0-02df"
+        setting         = "pos:2:0100xxxx,io:et_port:0320-033f"
+        setting         = "pos:2:0101xxxx,io:et_port:0340-035f"
+        setting         = "pos:2:0110xxxx,io:et_port:0360-037f"
+        setting         = "pos:3:0xxx0000,mem:et_ram:c0000-c3fff"
+        setting         = "pos:3:0xxx0001,mem:et_ram:c4000-c7fff"
+        setting         = "pos:3:0xxx0010,mem:et_ram:c8000-cbfff"
+        setting         = "pos:3:0xxx0011,mem:et_ram:cc000-cffff"
+        setting         = "pos:3:0xxx0100,mem:et_ram:d0000-d3eff"
+        setting         = "pos:3:0xxx0101,mem:et_ram:d4000-d7fff"
+        setting         = "pos:3:0xxx0110,mem:et_ram:d8000-dbeff"
+        setting         = "pos:3:0xxx0111,mem:et_ram:dc000-dffff"
+        setting         = "pos:5:xxxx001x,irq:et_irq:9"
+        setting         = "pos:5:xxxx010x,irq:et_irq:3"
+        setting         = "pos:5:xxxx011x,irq:et_irq:5"
+        setting         = "pos:5:xxxx100x,irq:et_irq:4"
+        setting         = "pos:5:xxxx101x,irq:et_irq:7"
+        setting         = "pos:5:xxxx110x,irq:et_irq:a"
+        setting         = "pos:5:xxxx111x,irq:et_irq:b"
+        setting         = "intrtn:isa_ethernet:0"
+
+isa_ne2000:
+        adap_name       = "NE2000 Ethernet Adapter"
+        dev_class       = "LAN"
+        setting         = "pos:2:xxxx0000,io:et_port:0300-031f"
+        setting         = "pos:2:xxxx0001,io:et_port:0320-033f"
+        setting         = "pos:2:xxxx0010,io:et_port:0340-035f"
+        setting         = "pos:2:xxxx0011,io:et_port:0360-037f"
+        setting         = "pos:3:xxxx0101,irq:et_irq:5"
+        setting         = "pos:3:xxxx0100,irq:et_irq:4"
+        setting         = "pos:3:xxxx0011,irq:et_irq:3"
+        setting         = "pos:3:xxxx1001,irq:et_irq:9"
+        setting         = "pos:3:xxxx1011,irq:et_irq:b"
+        setting         = "intrtn:isa_ne2000:0"
+
+3c3:
+        adap_name       = "3Com Ethernet EtherLink III adapter"
+        dev_class       = "LAN"
+        setting         = "pos:2:xxxxxxx0,io:et3_idport_io:100-101"
+        setting         = "pos:3:xxxxx101,irq:et3_irq:b"
+        setting         = "pos:5:11010000,io:et3_io:200-21f"
+        setting         = "intrtn:et3_irtn:0"
