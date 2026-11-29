@@ -1,0 +1,1250 @@
+
+#
+# This stanza file is used to script the automatic generation of
+# logical device name-space entries. The following stanzas will be
+# mapped directly into LEAF entries (NS_ENTRY_LEAF) in "/devices".
+# The stanza name will be the name of the namespace entry.
+#
+
+midi0:
+	dev_class               = audio
+	dev_subclass            = midi
+	driver_name             = opl3
+	driver_per_resource     = true
+	driver_default_priority	= 33
+	driver_max_priority	= 17
+	driver_default_policy	= POLICY_TIMESHARE
+	hrm_resource            = isa0/opl3:2
+	driver_path             = filesets/bootstrap_fs/machserv/dd_opl3
+	driver_args             = "-d -pname SB16"
+	unit                    = 0
+	primary_port            = 0
+
+midi0:
+	dev_class               = audio
+	dev_subclass            = midi
+	driver_name             = opl3
+	driver_per_resource     = true
+	driver_default_priority	= 33
+	driver_max_priority	= 17
+	driver_default_policy	= POLICY_TIMESHARE
+	hrm_resource            = isa0/ppc_planar_midi_carolina:-12
+	driver_path             = filesets/bootstrap_fs/machserv/dd_opl3
+	driver_args             = "-d -pname SB4232"
+	unit                    = 0
+	primary_port            = 0
+
+audio0:
+	dev_class             = audio
+	dev_subclass          = wave
+	driver_name           = audio
+	driver_per_resource   = true
+	driver_default_priority	= 36
+	driver_max_priority	= 20
+	driver_default_policy	= POLICY_TIMESHARE
+	hrm_resource          = isa0/ppc_planar_audio_carolina:-10
+	driver_path           = filesets/bootstrap_fs/machserv/dd_audio
+	driver_args           = "-d -pname CAROLINA -paddr 0x20000 -psize 0x10000 -raddr 0x40000 -rsize 0x10000"
+	unit                  = 0
+
+audio0:
+	dev_class             = audio
+	dev_subclass          = wave
+	driver_name           = audio
+	driver_per_resource   = true
+	driver_default_priority	= 36
+	driver_max_priority	= 20
+	driver_default_policy	= POLICY_TIMESHARE
+	hrm_resource          = isa0/ppc_planar_audio_sandalfoot:-8
+	driver_path           = filesets/bootstrap_fs/machserv/dd_audio
+	driver_args           = "-d -pname SANDALFOOT -paddr 0x20000 -psize 0x10000 -raddr 0x40000 -rsize 0x10000"
+	unit                  = 0
+
+fd0:
+	dev_class		= dasd
+	dev_subclass		= diskette
+	driver_name		= floppy
+	driver_per_resource	= true
+	hrm_resource		= isa0/planar_floppy:-3
+	driver_path		= filesets/bootstrap_fs/machserv/dd_flopp
+	driver_args		= ""
+	unit			= 0
+	driver_default_priority	= 42
+	driver_max_priority	= 26
+	driver_default_policy	= POLICY_TIMESHARE
+ 
+fd1:
+	dev_class		= dasd
+	dev_subclass		= diskette
+	driver_name		= floppy
+	driver_per_resource	= true
+	hrm_resource		= isa0/planar_floppy:-3
+	driver_path		= filesets/bootstrap_fs/machserv/dd_flopp
+	driver_args		= ""
+	unit			= 1
+	driver_default_priority	= 42
+	driver_max_priority	= 26
+	driver_default_policy	= POLICY_TIMESHARE
+ 
+parallel0:
+	dev_class		= PAR
+	driver_name		= parallel
+	driver_per_resource	= true
+	hrm_resource		= isa0/ppc_planar_parallel:-4
+	driver_path		= filesets/bootstrap_fs/machserv/dd_pp
+	driver_args		= ""
+	unit			= 0
+	driver_default_priority	= 44
+	driver_max_priority	= 28
+	driver_default_policy	= POLICY_TIMESHARE
+ 
+parallel0:
+	dev_class		= PAR
+	driver_name		= parallel
+	driver_per_resource	= true
+	hrm_resource		= isa0/LPT:-7
+	driver_path		= filesets/bootstrap_fs/machserv/dd_pp
+	driver_args		= ""
+	unit			= 0
+	driver_default_priority	= 44
+	driver_max_priority	= 28
+	driver_default_policy	= POLICY_TIMESHARE
+
+pwrm0:
+	dev_class		= PM
+	driver_name		= pwrm
+	driver_per_resource	= false
+	hrm_resource		= isa0/ppc_umcu:-9
+	driver_path		= filesets/bootstrap_fs/machserv/dd_pm
+	driver_args		= ""
+	unit			= 0
+	driver_default_priority	= 44
+	driver_max_priority	= 28
+	driver_default_policy	= POLICY_TIMESHARE
+ 
+serial0:
+	dev_class		= SER
+	driver_name		= serial
+	driver_per_resource	= true
+	hrm_resource		= isa0/COM1:-5
+	driver_path		= filesets/bootstrap_fs/machserv/dd_seria
+	driver_args		= ""
+	tty_device		= true
+	unit			= 0
+	driver_default_priority	= 34
+	driver_max_priority	= 18
+	driver_default_policy	= POLICY_TIMESHARE
+ 
+serial1:
+	dev_class		= SER
+	driver_name		= serial
+	driver_per_resource	= true
+	driver_default_priority	= 34
+	driver_max_priority	= 18
+	driver_default_policy	= POLICY_TIMESHARE
+	hrm_resource		= isa0/COM2:-6
+	driver_path		= filesets/bootstrap_fs/machserv/dd_seria
+	driver_args		= ""
+	tty_device		= true
+	unit			= 0
+ 
+# The following entries represent DASD devices (CDROM/DISK) 
+
+scsi00:
+       dev_class               = dasd
+	dev_subclass		= ""
+       driver_name             = scsi
+       driver_per_resource     = true
+       hrm_resource            = pci1/31000:3
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi0"
+	driver_args		= ""
+	unit			= 0
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi00:
+       dev_class               = dasd
+	dev_subclass		= ""
+       driver_name             = scsi
+       driver_per_resource     = true
+       hrm_resource            = pci1/31000:2
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi0"
+	driver_args		= ""
+	unit			= 0
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi00:
+       dev_class               = dasd
+	dev_subclass		= ""
+       driver_name             = scsi
+       driver_per_resource     = true
+       hrm_resource            = pci1/31000:1
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi0"
+	driver_args		= ""
+	unit			= 0
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi00:
+       dev_class               = dasd
+	dev_subclass		= ""
+       driver_name             = scsi
+       driver_per_resource     = true
+       hrm_resource            = pci1/31000:0
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi0"
+	driver_args		= ""
+	unit			= 0
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi01:
+	dev_class               = dasd
+	dev_subclass		= ""
+	driver_name             = scsi
+	driver_per_resource     = true
+	hrm_resource            = pci1/31000:3
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi0"
+	driver_args		= ""
+	unit			= 1
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi01:
+	dev_class               = dasd
+	dev_subclass		= ""
+	driver_name             = scsi
+	driver_per_resource     = true
+	hrm_resource            = pci1/31000:2
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi0"
+	driver_args		= ""
+	unit			= 1
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi01:
+	dev_class               = dasd
+	dev_subclass		= ""
+	driver_name             = scsi
+	driver_per_resource     = true
+	hrm_resource            = pci1/31000:1
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi0"
+	driver_args		= ""
+	unit			= 1
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi01:
+	dev_class               = dasd
+	dev_subclass		= ""
+	driver_name             = scsi
+	driver_per_resource     = true
+	hrm_resource            = pci1/31000:0
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi0"
+	driver_args		= ""
+	unit			= 1
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi02:
+	dev_class               = dasd
+	dev_subclass		= ""
+	driver_name             = scsi
+	driver_per_resource     = true
+	hrm_resource            = pci1/31000:3
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi0"
+	driver_args		= ""
+	unit			= 2
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi02:
+	dev_class               = dasd
+	dev_subclass		= ""
+	driver_name             = scsi
+	driver_per_resource     = true
+	hrm_resource            = pci1/31000:2
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi0"
+	driver_args		= ""
+	unit			= 2
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi02:
+	dev_class               = dasd
+	dev_subclass		= ""
+	driver_name             = scsi
+	driver_per_resource     = true
+	hrm_resource            = pci1/31000:1
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi0"
+	driver_args		= ""
+	unit			= 2
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi02:
+	dev_class               = dasd
+	dev_subclass		= ""
+	driver_name             = scsi
+	driver_per_resource     = true
+	hrm_resource            = pci1/31000:0
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi0"
+	driver_args		= ""
+	unit			= 2
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi03:
+	dev_class               = dasd
+	dev_subclass		= ""
+	driver_name             = scsi
+	driver_per_resource     = true
+	hrm_resource            = pci1/31000:3
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi0"
+	driver_args		= ""
+	unit			= 3
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi03:
+	dev_class               = dasd
+	dev_subclass		= ""
+	driver_name             = scsi
+	driver_per_resource     = true
+	hrm_resource            = pci1/31000:2
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi0"
+	driver_args		= ""
+	unit			= 3
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi03:
+	dev_class               = dasd
+	dev_subclass		= ""
+	driver_name             = scsi
+	driver_per_resource     = true
+	hrm_resource            = pci1/31000:1
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi0"
+	driver_args		= ""
+	unit			= 3
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi03:
+	dev_class               = dasd
+	dev_subclass		= ""
+	driver_name             = scsi
+	driver_per_resource     = true
+	hrm_resource            = pci1/31000:0
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi0"
+	driver_args		= ""
+	unit			= 3
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi04:
+	dev_class               = dasd
+	dev_subclass		= ""
+	driver_name             = scsi
+	driver_per_resource     = true
+	hrm_resource            = pci1/31000:3
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi0"
+	driver_args		= ""
+	unit			= 4
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi04:
+	dev_class               = dasd
+	dev_subclass		= ""
+	driver_name             = scsi
+	driver_per_resource     = true
+	hrm_resource            = pci1/31000:2
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi0"
+	driver_args		= ""
+	unit			= 4
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi04:
+	dev_class               = dasd
+	dev_subclass		= ""
+	driver_name             = scsi
+	driver_per_resource     = true
+	hrm_resource            = pci1/31000:1
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi0"
+	driver_args		= ""
+	unit			= 4
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi04:
+	dev_class               = dasd
+	dev_subclass		= ""
+	driver_name             = scsi
+	driver_per_resource     = true
+	hrm_resource            = pci1/31000:0
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi0"
+	driver_args		= ""
+	unit			= 4
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+
+scsi05:
+	dev_class               = dasd
+	dev_subclass		= ""
+	driver_name             = scsi
+	driver_per_resource     = true
+	hrm_resource            = pci1/31000:3
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi0"
+	driver_args		= ""
+	unit			= 5
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi05:
+	dev_class               = dasd
+	dev_subclass		= ""
+	driver_name             = scsi
+	driver_per_resource     = true
+	hrm_resource            = pci1/31000:2
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi0"
+	driver_args		= ""
+	unit			= 5
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi05:
+	dev_class               = dasd
+	dev_subclass		= ""
+	driver_name             = scsi
+	driver_per_resource     = true
+	hrm_resource            = pci1/31000:1
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi0"
+	driver_args		= ""
+	unit			= 5
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi05:
+	dev_class               = dasd
+	dev_subclass		= ""
+	driver_name             = scsi
+	driver_per_resource     = true
+	hrm_resource            = pci1/31000:0
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi0"
+	driver_args		= ""
+	unit			= 5
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi06:
+        dev_class               = dasd
+	dev_subclass		= ""
+        driver_name             = scsi
+        driver_per_resource     = true
+        hrm_resource            = pci1/31000:3
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi0"
+	driver_args		= "-d"
+	unit			= 6
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi06:
+        dev_class               = dasd
+	dev_subclass		= ""
+        driver_name             = scsi
+        driver_per_resource     = true
+        hrm_resource            = pci1/31000:2
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi0"
+	driver_args		= "-d"
+	unit			= 6
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi06:
+        dev_class               = dasd
+	dev_subclass		= ""
+        driver_name             = scsi
+        driver_per_resource     = true
+        hrm_resource            = pci1/31000:1
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi0"
+	driver_args		= "-d"
+	unit			= 6
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi06:
+        dev_class               = dasd
+	dev_subclass		= ""
+        driver_name             = scsi
+        driver_per_resource     = true
+        hrm_resource            = pci1/31000:0
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi0"
+	driver_args		= "-d"
+	unit			= 6
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi00:
+       dev_class               = dasd
+	dev_subclass		= ""
+       driver_name             = scsi
+       driver_per_resource     = true
+       hrm_resource            = pci1/11000:0
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi0"
+	driver_args		= ""
+	unit			= 0
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi01:
+	dev_class               = dasd
+	dev_subclass		= ""
+	driver_name             = scsi
+	driver_per_resource     = true
+	hrm_resource            = pci1/11000:0
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi0"
+	driver_args		= ""
+	unit			= 1
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi02:
+	dev_class               = dasd
+	dev_subclass		= ""
+	driver_name             = scsi
+	driver_per_resource     = true
+	hrm_resource            = pci1/11000:0
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi0"
+	driver_args		= ""
+	unit			= 2
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi03:
+	dev_class               = dasd
+	dev_subclass		= ""
+	driver_name             = scsi
+	driver_per_resource     = true
+	hrm_resource            = pci1/11000:0
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi0"
+	driver_args		= ""
+	unit			= 3
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi04:
+	dev_class               = dasd
+	dev_subclass		= ""
+	driver_name             = scsi
+	driver_per_resource     = true
+	hrm_resource            = pci1/11000:0
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi0"
+	driver_args		= ""
+	unit			= 4
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+
+scsi05:
+	dev_class               = dasd
+	dev_subclass		= ""
+	driver_name             = scsi
+	driver_per_resource     = true
+	hrm_resource            = pci1/11000:0
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi0"
+	driver_args		= ""
+	unit			= 5
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi06:
+        dev_class               = dasd
+	dev_subclass		= ""
+        driver_name             = scsi
+        driver_per_resource     = true
+        hrm_resource            = pci1/11000:0
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi0"
+	driver_args		= ""
+	unit			= 6
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi10:
+        dev_class               = dasd
+	dev_subclass		= ""
+        driver_name             = scsi
+        driver_per_resource     = true
+        hrm_resource            = isa0/adaptec_1540:1
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi1"
+	driver_args		= ""
+	unit			= 0
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi11:
+        dev_class               = dasd
+	dev_subclass		= ""
+        driver_name             = scsi
+        driver_per_resource     = true
+        hrm_resource            = isa0/adaptec_1540:1
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi1"
+	driver_args		= ""
+	unit			= 1
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi12:
+        dev_class               = dasd
+	dev_subclass		= ""
+        driver_name             = scsi
+        driver_per_resource     = true
+        hrm_resource            = isa0/adaptec_1540:1
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi1""
+	driver_args		= ""
+	unit			= 2
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi13:
+        dev_class               = dasd
+	dev_subclass		= ""
+        driver_name             = scsi
+        driver_per_resource     = true
+        hrm_resource            = isa0/adaptec_1540:1
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi1""
+	driver_args		= ""
+	unit			= 3
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi14:
+        dev_class               = dasd
+	dev_subclass		= ""
+        driver_name             = scsi
+        driver_per_resource     = true
+        hrm_resource            = isa0/adaptec_1540:1
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi1""
+	driver_args		= ""
+	unit			= 4
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+
+scsi15:
+        dev_class               = dasd
+	dev_subclass		= ""
+        driver_name             = scsi
+        driver_per_resource     = true
+        hrm_resource            = isa0/adaptec_1540:1
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi1""
+	driver_args		= ""
+	unit			= 5
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+scsi16:
+        dev_class               = dasd
+	dev_subclass		= ""
+        driver_name             = scsi
+        driver_per_resource     = true
+        hrm_resource            = isa0/adaptec_1540:1
+	driver_path		= "filesets/bootstrap_fs/machserv/dd_scsi1""
+	driver_args		= ""
+	unit			= 6
+	lun			= 0
+	driver_default_priority	= 40
+	driver_max_priority	= 24
+	driver_default_policy	= POLICY_TIMESHARE
+
+
+
+# The following entries represent LAN devices (Ethernet/Token-Ring) 
+
+tr0:
+	dev_class               = lan
+	dev_subclass            = ""
+	driver_name             = trsdd
+	driver_default_priority	= 32
+	driver_max_priority	= 16
+	driver_default_policy	= POLICY_TIMESHARE
+	driver_per_resource     = false
+	hrm_resource            = isa0/ibm_tr_adapter_a:2
+	driver_path             = "filesets/bootstrap_fs/machserv/dd_trs"
+	driver_args             = ""
+
+tr1:
+        dev_class               = lan
+        driver_name             = tok
+        driver_per_resource     = false
+	driver_default_priority	= 32
+	driver_max_priority	= 16
+	driver_default_policy	= POLICY_TIMESHARE
+        hrm_resource            = isa0/ibm_tr_adapter_a:1
+	driver_path		= ""
+	driver_args		= ""
+
+tr2:
+        dev_class               = lan
+        driver_name             = tok
+        driver_per_resource     = false
+	driver_default_priority	= 32
+	driver_max_priority	= 16
+	driver_default_policy	= POLICY_TIMESHARE
+        hrm_resource            = isa0/ibm_tr_adapter_a:2
+	driver_path		= ""
+	driver_args		= ""
+
+tr3:
+        dev_class               = lan
+        driver_name             = tok
+        driver_per_resource     = false
+	driver_default_priority	= 32
+	driver_max_priority	= 16
+	driver_default_policy	= POLICY_TIMESHARE
+        hrm_resource            = isa0/ibm_tr_adapter_a:3
+	driver_path		= ""
+	driver_args		= ""
+
+tr4:
+        dev_class               = lan
+        driver_name             = tok
+        driver_per_resource     = false
+	driver_default_priority	= 32
+	driver_max_priority	= 16
+	driver_default_policy	= POLICY_TIMESHARE
+        hrm_resource            = isa0/ibm_tr_adapter_a:4
+	driver_path		= ""
+	driver_args		= ""
+
+tr5:
+        dev_class               = lan
+        driver_name             = tok
+        driver_per_resource     = false
+	driver_default_priority	= 32
+	driver_max_priority	= 16
+	driver_default_policy	= POLICY_TIMESHARE
+        hrm_resource            = isa0/ibm_tr_adapter_a:5
+	driver_path		= ""
+	driver_args		= ""
+
+tr6:
+        dev_class               = lan
+        driver_name             = tok
+        driver_per_resource     = false
+	driver_default_priority	= 32
+	driver_max_priority	= 16
+	driver_default_policy	= POLICY_TIMESHARE
+        hrm_resource            = isa0/ibm_tr_adapter_a:6
+	driver_path		= ""
+	driver_args		= ""
+
+tr7:
+        dev_class               = lan
+        driver_name             = tok
+        driver_per_resource     = false
+	driver_default_priority	= 32
+	driver_max_priority	= 16
+	driver_default_policy	= POLICY_TIMESHARE
+        hrm_resource            = isa0/ibm_tr_adapter_a:7
+	driver_path		= ""
+	driver_args		= ""
+
+
+# The following entries represent LAN devices (Ethernet) on one
+# ISA machine.
+
+# SMC Elite\A
+
+ether10:
+        dev_class               = lan
+        driver_name             = smce
+        driver_per_resource     = false
+	driver_default_priority	= 32
+	driver_max_priority	= 16
+	driver_default_policy	= POLICY_TIMESHARE
+        hrm_resource            = isa0/6FC0:0
+	driver_path		= ""
+	driver_args		= ""
+
+ether11:
+        dev_class               = lan
+        driver_name             = smce
+        driver_per_resource     = false
+	driver_default_priority	= 32
+	driver_max_priority	= 16
+	driver_default_policy	= POLICY_TIMESHARE
+        hrm_resource            = isa0/6FC0:1
+	driver_path		= ""
+	driver_args		= ""
+
+ether12:
+        dev_class               = lan
+        driver_name             = smce
+        driver_per_resource     = false
+	driver_default_priority	= 32
+	driver_max_priority	= 16
+	driver_default_policy	= POLICY_TIMESHARE
+        hrm_resource            = isa0/6FC0:2
+	driver_path		= ""
+	driver_args		= ""
+
+ether13:
+        dev_class               = lan
+        driver_name             = smce
+        driver_per_resource     = false
+	driver_default_priority	= 32
+	driver_max_priority	= 16
+	driver_default_policy	= POLICY_TIMESHARE
+        hrm_resource            = isa0/6FC0:3
+	driver_path		= ""
+	driver_args		= ""
+
+ether14:
+        dev_class               = lan
+        driver_name             = smce
+        driver_per_resource     = false
+	driver_default_priority	= 32
+	driver_max_priority	= 16
+	driver_default_policy	= POLICY_TIMESHARE
+        hrm_resource            = isa0/6FC0:4
+	driver_path		= ""
+	driver_args		= ""
+
+ether15:
+        dev_class               = lan
+        driver_name             = smce
+        driver_per_resource     = false
+	driver_default_priority	= 32
+	driver_max_priority	= 16
+	driver_default_policy	= POLICY_TIMESHARE
+        hrm_resource            = isa0/6FC0:5
+	driver_path		= ""
+	driver_args		= ""
+
+ether16:
+        dev_class               = lan
+        driver_name             = smce
+        driver_per_resource     = false
+	driver_default_priority	= 32
+	driver_max_priority	= 16
+	driver_default_policy	= POLICY_TIMESHARE
+        hrm_resource            = isa0/6FC0:6
+	driver_path		= ""
+	driver_args		= ""
+
+ether17:
+        dev_class               = lan
+        driver_name             = smce
+        driver_per_resource     = false
+	driver_default_priority	= 32
+	driver_max_priority	= 16
+	driver_default_policy	= POLICY_TIMESHARE
+        hrm_resource            = isa0/6FC0:7
+	driver_path		= ""
+	driver_args		= ""
+
+# 3Com Etherlink II
+
+ether20:
+        dev_class               = lan
+        driver_name             = el
+        driver_per_resource     = false
+	driver_default_priority	= 32
+	driver_max_priority	= 16
+	driver_default_policy	= POLICY_TIMESHARE
+        hrm_resource            = isa0/3com_etherlink_II:0
+	driver_path		= ""
+	driver_args		= ""
+
+ether21:
+        dev_class               = lan
+        driver_name             = el
+        driver_per_resource     = false
+	driver_default_priority	= 32
+	driver_max_priority	= 16
+	driver_default_policy	= POLICY_TIMESHARE
+        hrm_resource            = isa0/3com_etherlink_II:1
+	driver_path		= ""
+	driver_args		= ""
+
+ether22:
+        dev_class               = lan
+        driver_name             = el
+        driver_per_resource     = false
+	driver_default_priority	= 32
+	driver_max_priority	= 16
+	driver_default_policy	= POLICY_TIMESHARE
+        hrm_resource            = isa0/3com_etherlink_II:2
+	driver_path		= ""
+	driver_args		= ""
+
+ether23:
+        dev_class               = lan
+        driver_name             = el
+        driver_per_resource     = false
+	driver_default_priority	= 32
+	driver_max_priority	= 16
+	driver_default_policy	= POLICY_TIMESHARE
+        hrm_resource            = isa0/3com_etherlink_II:3
+	driver_path		= ""
+	driver_args		= ""
+
+ether24:
+        dev_class               = lan
+        driver_name             = el
+        driver_per_resource     = false
+	driver_default_priority	= 32
+	driver_max_priority	= 16
+	driver_default_policy	= POLICY_TIMESHARE
+        hrm_resource            = isa0/3com_etherlink_II:4
+	driver_path		= ""
+	driver_args		= ""
+
+ether25:
+        dev_class               = lan
+        driver_name             = el
+        driver_per_resource     = false
+	driver_default_priority	= 32
+	driver_max_priority	= 16
+	driver_default_policy	= POLICY_TIMESHARE
+        hrm_resource            = isa0/3com_etherlink_II:5
+	driver_path		= ""
+	driver_args		= ""
+
+ether26:
+        dev_class               = lan
+        driver_name             = el
+        driver_per_resource     = false
+	driver_default_priority	= 32
+	driver_max_priority	= 16
+	driver_default_policy	= POLICY_TIMESHARE
+        hrm_resource            = isa0/3com_etherlink_II:6
+	driver_path		= ""
+	driver_args		= ""
+
+ether27:
+        dev_class               = lan
+        driver_name             = el
+        driver_per_resource     = false
+	driver_default_priority	= 32
+	driver_max_priority	= 16
+	driver_default_policy	= POLICY_TIMESHARE
+        hrm_resource            = isa0/3com_etherlink_II:7
+	driver_path		= ""
+	driver_args		= ""
+
+
+hd3:
+        dev_class               = dasd
+        dev_subclass            = disk
+        driver_name             = ide
+        driver_path             = filesets/bootstrap_fs/machserv/dd_ide
+        driver_args             = ""
+        hrm_resource            = isa0/planar_ide_1:-9
+        driver_per_resource     = false
+        unit                    = 1
+        driver_default_priority = 38
+        driver_max_priority     = 22
+        driver_default_policy   = POLICY_TIMESHARE
+
+hd2:
+        dev_class               = dasd
+        dev_subclass            = disk
+        driver_name             = ide
+        driver_path             = filesets/bootstrap_fs/machserv/dd_ide
+        driver_args             = ""
+        hrm_resource            = isa0/planar_ide_1:-9
+        driver_per_resource     = false
+        unit                    = 0
+        driver_default_priority = 38
+        driver_max_priority     = 22
+        driver_default_policy   = POLICY_TIMESHARE
+
+
+hd1:
+        dev_class               = dasd
+        dev_subclass            = disk
+        driver_name             = ide
+        driver_path             = filesets/bootstrap_fs/machserv/dd_ide
+        driver_args             = ""
+        hrm_resource            = isa0/planar_ide_0:-8
+        driver_per_resource     = false
+        unit                    = 1
+        driver_default_priority = 38
+        driver_max_priority     = 22
+        driver_default_policy   = POLICY_TIMESHARE
+
+hd0:
+        dev_class               = dasd
+        dev_subclass            = disk
+        driver_name             = ide
+        driver_path             = filesets/bootstrap_fs/machserv/dd_ide
+        driver_args             = ""
+        hrm_resource            = isa0/planar_ide_0:-8
+        driver_per_resource     = false
+        unit                    = 0
+        driver_default_priority = 38
+        driver_max_priority     = 22
+        driver_default_policy   = POLICY_TIMESHARE
+
+
+# The following entries represent DASD devices (CDROM/DISK) on one
+# IBM PS/2 ISA machine (IDE).
+
+hd0:
+	dev_class               = dasd
+	dev_subclass		= disk
+	driver_name             = ide
+	driver_path             = filesets/bootstrap_fs/machserv/dd_ide
+        driver_args             = ""
+	hrm_resource            = isa0/ide_ctlr_0:-4
+	driver_per_resource     = false
+	unit	                = 0
+	driver_default_priority	= 38
+	driver_max_priority	= 22
+	driver_default_policy	= POLICY_TIMESHARE
+
+hd1:
+	dev_class               = dasd
+	dev_subclass		= disk
+	driver_name             = ide
+	driver_path             = filesets/bootstrap_fs/machserv/dd_ide
+        driver_args             = ""
+	hrm_resource            = isa0/ide_ctlr_0:-4
+	driver_per_resource     = false
+	unit	                = 1
+	driver_default_priority	= 38
+	driver_max_priority	= 22
+	driver_default_policy	= POLICY_TIMESHARE
+
+hd2:
+	dev_class               = dasd
+	dev_subclass		= disk
+	driver_name             = ide
+	driver_path             = filesets/bootstrap_fs/machserv/dd_ide
+        driver_args             = ""
+	hrm_resource            = isa0/ide_ctlr_1:5
+	driver_per_resource     = false
+	unit                    = 0
+	driver_default_priority	= 38
+	driver_max_priority	= 22
+	driver_default_policy	= POLICY_TIMESHARE
+
+hd3:
+	dev_class               = dasd
+	dev_subclass		= disk
+	driver_name             = ide
+	driver_path             = filesets/bootstrap_fs/machserv/dd_ide
+        driver_args             = ""
+	hrm_resource            = isa0/ide_ctlr_1:5
+	driver_per_resource     = false
+	unit                    = 1
+	driver_default_priority	= 38
+	driver_max_priority	= 22
+	driver_default_policy	= POLICY_TIMESHARE
+
+
+vterm0:
+        dev_class               = tty 
+        driver_name             = vterm
+        driver_per_resource     = false
+        hrm_resource            = 
+        driver_path             = "filesets/bootstrap_fs/machserv/vterm"
+        driver_args             = "-handoff"
+	tty_device		= true
+	console_name		= "devices/console0"
+	driver_default_priority	= 35
+	driver_max_priority	= 19
+	driver_default_policy	= POLICY_TIMESHARE
+
+console0:
+        dev_class               = console
+        driver_name             = console
+        driver_per_resource     = false
+        hrm_resource            = isa0/CONSOLE0
+        driver_path             = "filesets/bootstrap_fs/machserv/dd_cons"
+        driver_args             = ""
+	driver_default_priority	= 35
+	driver_max_priority	= 19
+	driver_default_policy	= POLICY_TIMESHARE
+
+console0:
+        dev_class               = console
+        driver_name             = console
+        driver_per_resource     = false
+        hrm_resource            = pci0/CONSOLE0
+        driver_path             = "filesets/bootstrap_fs/machserv/dd_cons"
+        driver_args             = ""
+	driver_default_priority	= 35
+	driver_max_priority	= 19
+	driver_default_policy	= POLICY_TIMESHARE
+
+et1:
+	dev_class               = lan
+	dev_subclass            = ""
+	driver_name             = ethdd
+	driver_per_resource     = false
+	driver_default_priority	= 32
+	driver_max_priority	= 16
+	driver_default_policy	= POLICY_TIMESHARE
+	hrm_resource            = isa0/isa_ethernet:1
+	driver_path             = "filesets/bootstrap_fs/machserv/dd_eth"
+	driver_args             = ""
+
+en0:
+        dev_class               = lan
+        dev_subclass            = ""
+        driver_name             = ne2000dd
+        driver_per_resource     = false
+	driver_default_priority	= 32
+	driver_max_priority	= 16
+	driver_default_policy	= POLICY_TIMESHARE
+        hrm_resource            = isa0/isa_ne2000:1
+        driver_path             = "filesets/bootstrap_fs/machserv/dd_ne2k"
+        driver_args             = ""
+
+el0:
+	dev_class               = lan
+	dev_subclass            = ""
+	driver_name             = et3dd
+	driver_per_resource     = false
+	driver_default_priority	= 32
+	driver_max_priority	= 16
+	driver_default_policy	= POLICY_TIMESHARE
+	hrm_resource            = isa0/3c3:2
+	driver_path             = "filesets/bootstrap_fs/machserv/dd_et3"
+	driver_args             = ""
+
+tr0:
+	dev_class               = lan
+	dev_subclass            = ""
+	driver_name             = trsdd
+	driver_per_resource     = false
+	driver_default_priority = 32
+	driver_max_priority     = 16
+	driver_default_policy   = POLICY_TIMESHARE
+	hrm_resource            = pcmcia_adapter0
+	driver_path             = "filesets/bootstrap_fs/machserv/dd_trs"
+	driver_args             = ""
+
+
+et2:
+	dev_class               = lan
+	dev_subclass            = ""
+	driver_name             = ethdd
+	driver_per_resource     = false
+	driver_default_priority = 32
+	driver_max_priority     = 16
+	driver_default_policy   = POLICY_TIMESHARE
+	hrm_resource            = pcmcia_adapter0
+	driver_path             = "filesets/bootstrap_fs/machserv/dd_eth"
+	driver_args             = ""
+
+et0:
+	dev_class               = lan
+	dev_subclass            = ""
+	driver_name             = ethdd
+	driver_per_resource     = false
+	driver_default_priority = 32
+	driver_max_priority     = 16
+	driver_default_policy   = POLICY_TIMESHARE
+	hrm_resource            = pci1/21011:1
+	driver_path             = "filesets/bootstrap_fs/machserv/dd_eth"
+	driver_args             = "-d"
+
+pcmcia0:
+	dev_class               = pcmcia
+	dev_subclass            = "pcmcia"
+	driver_name             = pcmcia_bm
+	driver_per_resource     = false
+	hrm_resource            = pcmcia_adapter0
+	driver_path             = "filesets/bootstrap_fs/machserv/pcmciabm"
+	driver_args             = "FROOT=filesets/bootstrap_fs"
+	driver_default_priority = 46
+	driver_max_priority     = 30 
+	driver_default_policy   = POLICY_TIMESHARE

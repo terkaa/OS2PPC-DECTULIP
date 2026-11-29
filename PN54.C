@@ -37,11 +37,7 @@ extern int vm_deallocate(unsigned long,unsigned long,unsigned long);
 #define TXLAST 0x40000000UL
 #define TXINT 0x80000000UL
 #define TXEND 0x02000000UL
-#define RXCHAIN 0x01000000UL
-#define RX_SLOTS 8UL
-#define RX_STRIDE 32UL
-#define RX_SIZE 1536UL
-#define RX_PAGES (RX_SLOTS/2UL)
+#define RXEND 0x02000000UL
 #define SWRESET 1UL
 #define RXSTART 2UL
 #define TXSTART 0x2000UL
@@ -54,8 +50,7 @@ extern int vm_deallocate(unsigned long,unsigned long,unsigned long);
 typedef unsigned long U32;
 typedef struct {volatile U32 status,control,buf1,buf2;} DESC;
 static U32 pio[32];
-static D53_BLOCK rxring,txring,rxbuf[RX_PAGES],txbuf;
-static U32 rx_next;
+static D53_BLOCK rxring,txring,rxbuf,txbuf;
 static volatile U32 *rx, *tx;
 static unsigned int active;
 static unsigned int live;
@@ -144,50 +139,17 @@ static void cachein(void *p,U32 n){
 }
 static void zero(void *p,U32 n){unsigned char *q=(unsigned char *)p;while(n--)*q++=0;}
 static void release_all(void){
- U32 i;
  if(mapped && active){write32(R7,0);write32(R6,0);}
- d53_free(&txbuf);
- for(i=0;i<RX_PAGES;i++)d53_free(&rxbuf[i]);
- d53_free(&txring); d53_free(&rxring);
+ d53_free(&txbuf); d53_free(&rxbuf); d53_free(&txring); d53_free(&rxring);
  active=0;
 }
 static int alloc_all(void){
- int rc;U32 i;
+ int rc;
  rc=d53_alloc(&rxring,4096UL,32UL);if(rc){(pn_debug ? Printf("DD_DEC S55: RX ring alloc error=%x\n",(unsigned)rc) : 0);return -1;}
  rc=d53_alloc(&txring,4096UL,32UL);if(rc){(pn_debug ? Printf("DD_DEC S55: TX ring alloc error=%x\n",(unsigned)rc) : 0);return -2;}
- rc=d53_alloc(&rxbuf[0],4096UL,32UL);if(rc){(pn_debug ? Printf("DD_DEC S55: RX buffer alloc error=%x\n",(unsigned)rc) : 0);return -3;}
+ rc=d53_alloc(&rxbuf,4096UL,32UL);if(rc){(pn_debug ? Printf("DD_DEC S55: RX buffer alloc error=%x\n",(unsigned)rc) : 0);return -3;}
  rc=d53_alloc(&txbuf,4096UL,32UL);if(rc){(pn_debug ? Printf("DD_DEC S55: TX buffer alloc error=%x\n",(unsigned)rc) : 0);return -4;}
- /* Each RX payload page is independently wired: no multi-page
-  * physical contiguity requirement. Preserve original first four allocations. */
- for(i=1;i<RX_PAGES;i++){
-   rc=d53_alloc(&rxbuf[i],4096UL,32UL);
-   if(rc){(pn_debug ? Printf("DD_DEC S111: RX page alloc failed i=%x rc=%x\n",(unsigned)i,(unsigned)rc) : 0);return -3;}
- }
  return 0;
-}
-/* Explicit RDES3 chaining, one descriptor per 32-byte cache line.
- * TX retains its original single descriptor and CSR0 stays unchanged. */
-static volatile U32 *rx_desc(U32 i){
- return (volatile U32 *)((unsigned char *)rxring.cpu+i*RX_STRIDE);
-}
-static unsigned char *rx_data(U32 i){
- return (unsigned char *)rxbuf[i/2UL].cpu+(i%2UL)*RX_SIZE;
-}
-static U32 rx_bus(U32 i){
- return rxbuf[i/2UL].bus+(i%2UL)*RX_SIZE;
-}
-static void rx_init(void){
- U32 i;volatile U32 *d;
- rx_next=0;rx=rx_desc(0);
- for(i=0;i<RX_PAGES;i++)zero(rxbuf[i].cpu,4096UL);
- for(i=0;i<RX_SLOTS;i++){
-   d=rx_desc(i);
-   d[0]=OWN;d[1]=RX_SIZE|RXCHAIN;d[2]=rx_bus(i);
-   d[3]=rxring.bus+((i+1UL)%RX_SLOTS)*RX_STRIDE;
-   cacheout(rx_data(i),RX_SIZE);
-   cacheout((void *)d,16UL);
- }
- (pn_debug ? Printf("DD_DEC S111: RX ring slots=%x stride=%x pages=%x\n",(unsigned)RX_SLOTS,(unsigned)RX_STRIDE,(unsigned)RX_PAGES) : 0);
 }
 static void frame_init(unsigned char *f){
  unsigned int i;
@@ -348,7 +310,7 @@ int pn54_run(U32 task,U32 port){
  U32 csr0=0,csr5=0,csr6=0,rv=0;
  U32 spins=0,i;int rc;
  U32 csr7=0;
- unsigned char *txb;
+ unsigned char *rxb,*txb;
  map_port=port;active=0;mapped=0;live=0;tx_busy=0;tx_count=0;rx_count=0;rx_drops=0;
  d53_vmport(port);
  if(!task||!port||!io_control_port){
@@ -380,24 +342,24 @@ int pn54_run(U32 task,U32 port){
  rc=alloc_all();
  (pn_debug ? Printf("DD_DEC S55: DMA alloc rc=%x\n",(unsigned int)rc) : 0);
  if(rc){release_all();return -6;}
- if(d53_check(&rxring)||d53_check(&txring)||d53_check(&txbuf)){
+ if(d53_check(&rxring)||d53_check(&txring)||d53_check(&rxbuf)||d53_check(&txbuf)){
   (pn_debug ? Printf("DD_DEC S54: DMA contiguity FAIL\n") : 0);release_all();return -7;
  }
- for(i=0;i<RX_PAGES;i++){
-   if(d53_check(&rxbuf[i])){release_all();return -7;}
- }
  (pn_debug ? Printf("DD_DEC S54: DMA RXring=%x TXring=%x RXbuf=%x TXbuf=%x\n",
-  (unsigned int)rxring.bus,(unsigned int)txring.bus,(unsigned int)rxbuf[0].bus,(unsigned int)txbuf.bus) : 0);
+  (unsigned int)rxring.bus,(unsigned int)txring.bus,(unsigned int)rxbuf.bus,(unsigned int)txbuf.bus) : 0);
  zero(rxring.cpu,4096UL);zero(txring.cpu,4096UL);
- zero(txbuf.cpu,4096UL);
- tx=(volatile U32 *)txring.cpu;txb=(unsigned char *)txbuf.cpu;
- rx_init();
+ zero(rxbuf.cpu,4096UL);zero(txbuf.cpu,4096UL);
+ rx=(volatile U32 *)rxring.cpu;tx=(volatile U32 *)txring.cpu;
+ rxb=(unsigned char *)rxbuf.cpu;txb=(unsigned char *)txbuf.cpu;
+ /* One descriptor per ring, end-of-ring. Controller owns RX initially. */
+ rx[0]=OWN; rx[1]=1536UL|RXEND;rx[2]=rxbuf.bus;rx[3]=0;
  tx[0]=0; tx[1]=60UL|TXFIRST|TXLAST|TXINT|TXEND;
  tx[2]=txbuf.bus;tx[3]=0;
  frame_init(txb);
  /* Flush RX and TX payloads before handing their descriptors to DMA.
   * The RX buffer remains CPU-clean until the controller releases OWN. */
- cacheout((void *)txb,60UL); cacheout((void *)tx,16UL);
+ cacheout((void *)txb,60UL); cacheout((void *)rxb,1536UL);
+ cacheout((void *)rx,16UL); cacheout((void *)tx,16UL);
  fence();
  (pn_debug ? Printf("DD_DEC S62: TX prepared status=%x ctrl=%x buffer=%x ring=%x\n",
         (unsigned)tx[0],(unsigned)tx[1],(unsigned)tx[2],(unsigned)txring.bus) : 0);
@@ -494,28 +456,23 @@ int pn63_write(const void *packet,U32 length){
 int pn63_read(void *out,U32 capacity,U32 *actual){
  U32 st,n,i;
  unsigned char *dst=(unsigned char *)out;
- unsigned char *src;
- volatile U32 *d;
+ unsigned char *src=(unsigned char *)rxbuf.cpu;
  if(actual)*actual=0;
  if(!out||!actual||capacity==0UL) return -3;
  /* Stage98: RX and TX run on different threads.  Never invoke the TX
   * descriptor poll/CSR5 service from the RX worker.  The TX RPC path
   * retains its established pn63_poll() call unchanged. */
  if(!live || !active) return -4;
- d=rx_desc(rx_next);src=rx_data(rx_next);
- cachein((void *)d,16UL);st=d[0];
+ cachein((void *)rx,16UL);st=rx[0];
  if(st&OWN) return 1; /* no packet yet */
  /* Tulip RX status contains frame length including 4-byte FCS. */
  n=(st>>16)&0x3fffUL;
  if(n>=4UL)n-=4UL;else n=0UL;
- if((st&0x8000UL)||(st&0x300UL)!=0x300UL||n<14UL||n>1514UL){rx_drops++;n=0;}
+ if((st&0x8000UL)||n<14UL||n>1514UL){rx_drops++;n=0;}
  if(n>capacity){rx_drops++;n=0;}
  if(n){cachein((void *)src,n);for(i=0;i<n;i++)dst[i]=src[i];*actual=n;rx_count++;}
- /* The CPU never changes chain pointers after initialization.
-  * Return only the completed descriptor; adjacent lines are independent. */
- d[0]=OWN;cacheout((void *)d,16UL);
- rx_next=(rx_next+1UL)%RX_SLOTS;
- write32(R2,0);fence();
+ rx[0]=OWN;rx[1]=1536UL|RXEND;rx[2]=rxbuf.bus;rx[3]=0;
+ cacheout((void *)rx,16UL);write32(R2,0);fence();
  return n?0:-5;
 }
 int pn63_ready(void){return live?1:0;}
@@ -558,6 +515,6 @@ int pn105_snapshot(U32 *csr5,U32 *csr7,U32 *rxstatus,int sample_rx){
  *csr7=*(volatile U32 *)a7;
  fence();
  *rxstatus=0xffffffffUL;
- if(sample_rx){cachein((void *)rx,16UL);*rxstatus=rx[0];} /* slot 0 */
+ if(sample_rx){cachein((void *)rx,16UL);*rxstatus=rx[0];}
  return 0;
 }
