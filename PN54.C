@@ -38,6 +38,10 @@ extern int vm_deallocate(unsigned long,unsigned long,unsigned long);
 #define TXINT 0x80000000UL
 #define TXEND 0x02000000UL
 #define RXEND 0x02000000UL
+#define RXCHAIN 0x01000000UL
+#define RXSTRIDE 32UL
+#define RXSLOT 2048UL
+#define RXSIZE 1536UL
 #define SWRESET 1UL
 #define RXSTART 2UL
 #define TXSTART 0x2000UL
@@ -52,6 +56,7 @@ typedef struct {volatile U32 status,control,buf1,buf2;} DESC;
 static U32 pio[32];
 static D53_BLOCK rxring,txring,rxbuf,txbuf;
 static volatile U32 *rx, *tx;
+static U32 rx_head;
 static unsigned int active;
 static unsigned int live;
 static U32 tx_count, rx_count, tx_busy, rx_drops;
@@ -351,14 +356,26 @@ int pn54_run(U32 task,U32 port){
  zero(rxbuf.cpu,4096UL);zero(txbuf.cpu,4096UL);
  rx=(volatile U32 *)rxring.cpu;tx=(volatile U32 *)txring.cpu;
  rxb=(unsigned char *)rxbuf.cpu;txb=(unsigned char *)txbuf.cpu;
- /* One descriptor per ring, end-of-ring. Controller owns RX initially. */
- rx[0]=OWN; rx[1]=1536UL|RXEND;rx[2]=rxbuf.bus;rx[3]=0;
+ /* DEC114: two descriptors, two buffers, SAME wired pages as DEC112.
+  * RDES3 chains explicitly; each descriptor occupies its own cache line.
+  * No additional DMA allocation or address translation is needed. */
+ rx_head=0;
+ rx[0]=OWN;rx[1]=RXSIZE|RXCHAIN;rx[2]=rxbuf.bus;
+ rx[3]=rxring.bus+RXSTRIDE;
+ {volatile U32 *d=(volatile U32 *)((unsigned char *)rxring.cpu+RXSTRIDE);
+  d[0]=OWN;d[1]=RXSIZE|RXCHAIN;d[2]=rxbuf.bus+RXSLOT;
+  d[3]=rxring.bus;
+  cacheout((void *)d,16UL);
+ }
+ (pn_debug ? Printf("DD_DEC S114: RX slots=2 ring=%x buffer=%x second=%x\n",
+   (unsigned)rxring.bus,(unsigned)rxbuf.bus,(unsigned)(rxbuf.bus+RXSLOT)) : 0);
  tx[0]=0; tx[1]=60UL|TXFIRST|TXLAST|TXINT|TXEND;
  tx[2]=txbuf.bus;tx[3]=0;
  frame_init(txb);
  /* Flush RX and TX payloads before handing their descriptors to DMA.
   * The RX buffer remains CPU-clean until the controller releases OWN. */
- cacheout((void *)txb,60UL); cacheout((void *)rxb,1536UL);
+ cacheout((void *)txb,60UL); cacheout((void *)rxb,RXSIZE);
+ cacheout((void *)(rxb+RXSLOT),RXSIZE);
  cacheout((void *)rx,16UL); cacheout((void *)tx,16UL);
  fence();
  (pn_debug ? Printf("DD_DEC S62: TX prepared status=%x ctrl=%x buffer=%x ring=%x\n",
@@ -456,26 +473,43 @@ int pn63_write(const void *packet,U32 length){
 int pn63_read(void *out,U32 capacity,U32 *actual){
  U32 st,n,i;
  unsigned char *dst=(unsigned char *)out;
- unsigned char *src=(unsigned char *)rxbuf.cpu;
+ unsigned char *src;
+ volatile U32 *d;
  if(actual)*actual=0;
  if(!out||!actual||capacity==0UL) return -3;
  /* Stage98: RX and TX run on different threads.  Never invoke the TX
   * descriptor poll/CSR5 service from the RX worker.  The TX RPC path
   * retains its established pn63_poll() call unchanged. */
  if(!live || !active) return -4;
- cachein((void *)rx,16UL);st=rx[0];
+ d=(volatile U32 *)((unsigned char *)rxring.cpu+rx_head*RXSTRIDE);
+ src=(unsigned char *)rxbuf.cpu+rx_head*RXSLOT;
+ cachein((void *)d,16UL);st=d[0];
  if(st&OWN) return 1; /* no packet yet */
  /* Tulip RX status contains frame length including 4-byte FCS. */
  n=(st>>16)&0x3fffUL;
  if(n>=4UL)n-=4UL;else n=0UL;
- if((st&0x8000UL)||n<14UL||n>1514UL){rx_drops++;n=0;}
+ if((st&0x8000UL)||(st&0x300UL)!=0x300UL||n<14UL||n>1514UL){rx_drops++;n=0;}
  if(n>capacity){rx_drops++;n=0;}
  if(n){cachein((void *)src,n);for(i=0;i<n;i++)dst[i]=src[i];*actual=n;rx_count++;}
- rx[0]=OWN;rx[1]=1536UL|RXEND;rx[2]=rxbuf.bus;rx[3]=0;
- cacheout((void *)rx,16UL);write32(R2,0);fence();
+ /* Publish only ownership. Links and buffer addresses remain immutable. */
+ d[0]=OWN;cacheout((void *)d,16UL);
+ rx_head^=1UL;
+ write32(R2,0);fence();
  return n?0:-5;
 }
 int pn63_ready(void){return live?1:0;}
+/* Read-only mapped CSR8, no vm_read/allocate/deallocate. Read-to-clear;
+ * report raw register rather than assume a revision-specific layout. */
+void pn114_stats(U32 event,U32 drained){
+ U32 a,v;
+ if(!pn_debug||!mapped||!live)return;
+ a=foo_pioProcVirtAddr(pio,R8);
+ if(!a||(a&3UL))return;
+ fence();v=*(volatile U32 *)a;fence();
+ Printf("DD_DEC S114: irq=%x drained=%x head=%x RX=%x drops=%x CSR8=%x\n",
+   (unsigned)event,(unsigned)drained,(unsigned)rx_head,
+   (unsigned)rx_count,(unsigned)rx_drops,(unsigned)v);
+}
 
 /* Stage 66 IRQ controller operations. Only the IBM interrupt-delivery
  * thread may call pn66_irq_drain(); never call from a hard IRQ context.
