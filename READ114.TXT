@@ -1,0 +1,22 @@
+DEC114 - two RX descriptors within existing DEC112 DMA pages
+===========================================================
+Based on DEC112(2).ZIP, not the earlier DEC111/113 multi-page ring.
+Exactly the same four 4096-byte DMA allocations, same order, same wiring,
+physical address checks, VM calls, IRQ routing, TX and RPC interfaces.
+RX descriptor offsets 0 and 32; payload offsets 0 and 2048, size 1536.
+No cross-page DMA access. Both links remain within the RX ring page.
+Worker drains up to four completions per IRQ, returns OWN before callback.
+With -d, S114 logs drained counts and raw CSR8 at existing trace intervals.
+CSR8 is read-to-clear. No new vm_read or vm_deallocate calls.
+Experimental: the earlier pmap.c crash cause is not established.
+Build over clean working DEC112, not DEC113. Backup bootable driver first.
+Only PN54.C and PN65.C differ from DEC112. Original MAK/DEF unchanged.
+Delete PN54.OBJ PN65.OBJ DD_DEC.DYN, NMAKE /F TULIP.MAK, usual postlink.
+python POSTLNK2.PY DD_DEC.DYN DECBOOT.DYN
+Use existing installation procedure; no changes to RDF.STZ or TCPSTACK.
+First test boot and local ping/FTP; then HTTPS if stable. Stop testing
+and revert to DEC112 on any kernel assertion. Test with -d if collecting
+CSR8 counters; debug output may affect timing.
+Verification: both files compiled with Clang C89 freestanding target
+powerpcle-none-elf; inspected unchanged allocator and two-slot bounds.
+MetaWare compilation/link and real hardware operation not tested.
