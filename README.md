@@ -2,15 +2,18 @@
 
 DEC21040 Tulip 10BASE-T Ethernet driver for IBM OS/2 Warp PowerPC on Motorola PowerStack (Blackhawk).
 
-## Current baseline: DEC112
+## Current version: DEC114 (experimental)
 
-- Interrupt-driven RX on IRQ9; one RX and one TX DMA descriptor.
+- Interrupt-driven RX on IRQ9; two RX descriptors and one TX descriptor.
+- Both RX descriptors and their buffers fit within the existing DMA pages; no additional DMA allocations.
+- RX worker drains up to four completions per interrupt and returns descriptor ownership before the receive callback.
+- With `-d`, S114 reports drained counts and raw read-to-clear CSR8 diagnostics.
 - Four wired 4 KiB DMA pages.
 - PIRQ A is routed from IRQ10 to IRQ9 during driver initialization, before HRM interrupt-handler registration. Other PIRQ routes are preserved.
 - Device interrupts remain masked until TCPSTACK registers its receive callback. The RX worker verifies routing without writing the bridge.
 - Silent by default; `-d` enables diagnostics.
 
-DEC112 has been tested successfully on the PowerStack with XK47FOC. Long-term stability has not yet been established. DEC113 used eight RX descriptors but did not demonstrate a throughput improvement and is retained in Git history as an experimental version. A kernel virtual-memory assertion occurred during DEC113 testing; its root cause has not been established.
+DEC114 is based directly on DEC112, not DEC113. DEC114 has not been independently verified on the PowerStack for this release. See [READ114.TXT](READ114.TXT) for details. The previous [DEC112 baseline](https://github.com/terkaa/OS2PPC-DECTULIP/tree/8f2ea588825776b25650670ca95e316420cf17da) was tested successfully on the PowerStack with XK47FOC and remains the fallback. Long-term stability has not yet been established. DEC113 used eight RX descriptors but did not demonstrate a throughput improvement and is retained in Git history as an experimental version. A kernel virtual-memory assertion occurred during DEC113 testing; its root cause has not been established.
 
 ## Build
 
