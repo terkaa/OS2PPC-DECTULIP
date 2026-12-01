@@ -92,6 +92,7 @@ static int pn95_publish(PN65_U32 node)
 
 static PN65_U32 recv_ok,recv_err,recv_drops,recv_filtered,recv_seen;
 static unsigned char rx_frame[1536];
+extern void pn114_stats(PN65_U32,PN65_U32);
 void pn65_init(PN65_U32 cp,PN65_U32 rs){class_port=cp;receive_set=rs;}
 int pn65_ready(void){return pn63_ready();}
 int pn65_dev_init(PN65_U32 port,PN65_U32 resource){
@@ -248,6 +249,7 @@ static void *pn65_worker(void *ignored){
  PN65_U32 message[8],bytes,port,events=0,empty=0;
  PN65_U32 n,reply,destination,etype,actual_type;
  int rc,i,trace;
+ PN65_U32 drained;
  void *diag;
  (void)ignored;
  port=pn68_wait_port();
@@ -286,35 +288,40 @@ static void *pn65_worker(void *ignored){
    if(pn66_irq_mask())goto failed;
    if(pn66_irq_ack(0x180c0UL))goto failed;
    if(trace)(pn_debug ? Printf("DD_DEC S103: MASK ACK irq=%x\n",(unsigned)events) : 0);
-   n=0;
-   rc=pn63_read(rx_frame,sizeof(rx_frame),&n);
-   if(trace)(pn_debug ? Printf("DD_DEC S103: RX READ irq=%x rc=%x bytes=%x\n",
-      (unsigned)events,(unsigned)rc,(unsigned)n) : 0);
-   if(rc==1){
-      if(++empty>=8UL){(pn_debug ? Printf("DD_DEC S103: EMPTY IRQ GUARD\n") : 0);goto failed;}
-   }else if(rc==0 || rc==-5){empty=0;}else goto failed;
-   if(rc==0 && n>=14UL){
-      actual_type=((PN65_U32)rx_frame[12]<<8)|(PN65_U32)rx_frame[13];
-      ++recv_seen;
-      pn65_lock();
-      destination=app_receive_port;etype=rx_protocol;
-      if(!thread_active || !client_port || !destination || !etype){++recv_drops;destination=0;}
-      else if(etype!=0xffffUL && actual_type!=etype){++recv_filtered;destination=0;}
-      else callback_busy=1;
-      pn65_unlock();
-      if(destination){
-         if(trace)(pn_debug ? Printf("DD_DEC S103: CALLBACK ENTER port=%x size=%x type=%x\n",
-            (unsigned)destination,(unsigned)n,(unsigned)actual_type) : 0);
-         reply=0;
-         rc=DD_LanReceive(destination,rx_frame,n,&reply);
-         pn65_lock();
-         if(!rc && !reply)++recv_ok;else ++recv_err;
-         callback_busy=0;
-         pn65_unlock();
-         if(trace)(pn_debug ? Printf("DD_DEC S103: CALLBACK EXIT rc=%x reply=%x ok=%x err=%x\n",
-            (unsigned)rc,(unsigned)reply,(unsigned)recv_ok,(unsigned)recv_err) : 0);
-      }
+   /* DEC114: at most four completions per IRQ, two hardware slots. */
+   for(drained=0;drained<4UL;drained++){
+     n=0;
+     rc=pn63_read(rx_frame,sizeof(rx_frame),&n);
+     if(trace)(pn_debug ? Printf("DD_DEC S103: RX READ irq=%x rc=%x bytes=%x\n",
+        (unsigned)events,(unsigned)rc,(unsigned)n) : 0);
+     if(rc==1){
+        if(!drained && ++empty>=8UL){(pn_debug ? Printf("DD_DEC S103: EMPTY IRQ GUARD\n") : 0);goto failed;}
+        break;
+     }else if(rc==0 || rc==-5){empty=0;}else goto failed;
+     if(rc==0 && n>=14UL){
+        actual_type=((PN65_U32)rx_frame[12]<<8)|(PN65_U32)rx_frame[13];
+        ++recv_seen;
+        pn65_lock();
+        destination=app_receive_port;etype=rx_protocol;
+        if(!thread_active || !client_port || !destination || !etype){++recv_drops;destination=0;}
+        else if(etype!=0xffffUL && actual_type!=etype){++recv_filtered;destination=0;}
+        else callback_busy=1;
+        pn65_unlock();
+        if(destination){
+           if(trace)(pn_debug ? Printf("DD_DEC S103: CALLBACK ENTER port=%x size=%x type=%x\n",
+              (unsigned)destination,(unsigned)n,(unsigned)actual_type) : 0);
+           reply=0;
+           rc=DD_LanReceive(destination,rx_frame,n,&reply);
+           pn65_lock();
+           if(!rc && !reply)++recv_ok;else ++recv_err;
+           callback_busy=0;
+           pn65_unlock();
+           if(trace)(pn_debug ? Printf("DD_DEC S103: CALLBACK EXIT rc=%x reply=%x ok=%x err=%x\n",
+              (unsigned)rc,(unsigned)reply,(unsigned)recv_ok,(unsigned)recv_err) : 0);
+        }
+     }
    }
+   if(trace)pn114_stats(events,drained);
    /* Do not clear CSR5 on rearm. RX may have completed during the RPC. */
    if(pn66_irq_enable())goto failed;
    if(trace)(pn_debug ? Printf("DD_DEC S103: REARM irq=%x\n",(unsigned)events) : 0);
